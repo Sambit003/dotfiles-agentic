@@ -79,7 +79,7 @@
     }
 
     .title-block h1 {
-      font-size: 18pt;
+      font-size: 16.5pt;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -152,8 +152,8 @@
       border: 1px solid var(--surface1);
       border-radius: 10px;
       overflow: hidden;
-      font-size: 7.75pt;
-      line-height: 1.28;
+      font-size: 7.45pt;
+      line-height: 1.24;
     }
 
     table.quick-ref thead th {
@@ -162,14 +162,14 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-size: 7pt;
+      font-size: 6.9pt;
       text-align: left;
-      padding: 6.5px 9px;
+      padding: 5.5px 9px;
       border-bottom: 1px solid var(--surface1);
     }
 
     table.quick-ref tbody td {
-      padding: 3.7px 9px;
+      padding: 3px 9px;
       border-bottom: 1px solid rgba(69, 71, 90, 0.45);
       vertical-align: middle;
     }
@@ -418,8 +418,8 @@
   <div class="page">
     <div class="header">
       <div class="title-block">
-        <h1>Ghostty 1.4 <span>+</span> Zsh Power-User Cheat Sheet</h1>
-        <div class="subtitle">Linux (Wayland/X11) &middot; Catppuccin Mocha &middot; JetBrainsMono NF</div>
+        <h1>Linux Ghostty 1.4 <span>+</span> Zsh Cheat Sheet</h1>
+        <div class="subtitle">Ghostty &middot; Ptyxis &middot; GNOME Terminal &middot; Catppuccin Mocha &middot; JetBrainsMono NF</div>
       </div>
       <div class="stack-pills">
         <span class="pill mauve">Ghostty 1.4</span>
@@ -566,12 +566,12 @@
     </table>
 
     <div class="tip-strip">
-      <div><strong>Auto-Notifications:</strong> Commands &gt;10s finishing in unfocused tabs/splits send a desktop notification.</div>
-      <div><strong>SSH Auto-Fix:</strong> Ghostty injects terminfo/env on SSH automatically &mdash; no broken colors on Linux servers.</div>
+      <div><strong>Native Terminals:</strong> Ptyxis &amp; GNOME Terminal use Catppuccin Mocha + <code>JetBrainsMono NF Mono 14</code>; use <code>t</code> (<code>tmux</code>, <kbd>Ctrl</kbd>+<kbd>B</kbd>) for splits.</div>
+      <div><strong>Auto-Notifications:</strong> Ghostty commands &gt;10s finishing in unfocused tabs/splits send a desktop notification.</div>
     </div>
 
     <div class="footer">
-      <span>Ghostty 1.4.0 &middot; Zsh 5.9 &middot; Oh My Zsh + Powerlevel10k</span>
+      <span>Ghostty 1.4 &middot; Ptyxis &middot; GNOME Terminal &middot; Zsh 5.9 + Powerlevel10k</span>
       <span>Page 1 / 3</span>
     </div>
   </div>
@@ -618,7 +618,7 @@
         </div>
       </div>
 
-      <!-- Card 2: Ghostty Direct macOS Shortcuts -->
+      <!-- Card 2: Ghostty Direct Linux Shortcuts -->
       <div class="card">
         <div class="card-header">
           <div class="card-title"><span class="dot mauve"></span>Ghostty 1.4 Native Controls</div>
@@ -694,10 +694,11 @@
           <span class="card-tag">All Tracked &amp; Backed Up</span>
         </div>
         <div class="paths-grid">
-          <div class="path-item span-2"><span class="path-label">Ghostty 1.4 Config</span><span class="path-val">~/.config/ghostty/config (+ config.common)</span></div>
-          <div class="path-item"><span class="path-label">Zsh Main</span><span class="path-val">~/.zshrc</span></div>
+          <div class="path-item"><span class="path-label">Ghostty 1.4 Config</span><span class="path-val">~/.config/ghostty/config (+ config.common)</span></div>
+          <div class="path-item"><span class="path-label">Ptyxis &amp; GNOME Term</span><span class="path-val">~/.local/share/org.gnome.Ptyxis &middot; dconf</span></div>
+          <div class="path-item"><span class="path-label">Zsh Main &amp; Env</span><span class="path-val">~/.zshrc &middot; ~/.zshenv</span></div>
           <div class="path-item"><span class="path-label">Dev &amp; Agentic Helpers</span><span class="path-val">~/.oh-my-zsh/custom/{dev-poweruser,agentic-dev}.zsh</span></div>
-          <div class="path-item"><span class="path-label">Git + Delta</span><span class="path-val">~/.gitconfig</span></div>
+          <div class="path-item"><span class="path-label">Git + Delta</span><span class="path-val">~/.gitconfig (+ ~/.gitconfig.local)</span></div>
           <div class="path-item"><span class="path-label">Atuin History</span><span class="path-val">~/.config/atuin/config.toml</span></div>
           <div class="path-item"><span class="path-label">Lazygit &amp; tmux</span><span class="path-val">~/.config/{lazygit/config.yml,tmux/tmux.conf}</span></div>
           <div class="path-item"><span class="path-label">Bat &amp; P10k</span><span class="path-val">~/.config/bat/config &middot; ~/.p10k.zsh</span></div>
@@ -740,8 +741,8 @@
           <div class="kv-row"><span class="kv-key"><code>oc [args]</code></span><span class="kv-val">Launch <strong>OpenCode</strong> (<code>opencode</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>gmi [args]</code></span><span class="kv-val">Launch <strong>Gemini CLI</strong> (<code>gemini</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>cpai [args]</code></span><span class="kv-val">Launch <strong>GitHub Copilot CLI</strong></span></div>
-          <div class="subhead">Ghostty Multi-Agent Alerts</div>
-          <div class="kv-row"><span class="kv-key"><code>bell-features</code></span><span class="kv-val">System alert + Dock bounce + title badge</span></div>
+          <div class="subhead">Ghostty &amp; Native Terminal Alerts</div>
+          <div class="kv-row"><span class="kv-key"><code>bell-features</code></span><span class="kv-val">Desktop notification + attention + title badge</span></div>
           <div class="kv-row"><span class="kv-key"><code>window-subtitle</code></span><span class="kv-val">Shows active worktree path in titlebar</span></div>
           <div class="kv-row"><span class="kv-key"><code>confirm-close-surface</code></span><span class="kv-val">Protects running agents from accidental close</span></div>
         </div>
@@ -814,11 +815,11 @@
         <div class="kv-list">
           <div class="kv-row">
             <span class="kv-key"><strong>How it works:</strong></span>
-            <span class="kv-val"><code>~/.zshrc</code> loads all runtimes (Node 24, <code>pyenv</code>, Bun, pnpm, proto, <code>gh</code>, <code>tmux</code>) first, then exits early for <code>TERM=dumb</code> / agent subshells.</span>
+            <span class="kv-val"><code>~/.zshenv</code> skips Ubuntu's global <code>compinit</code>; <code>~/.zshrc</code> loads toolchains statically (Linuxbrew, <code>pyenv</code>, Bun, pnpm, proto, <code>gh</code>, <code>tmux</code>), then exits early for <code>TERM=dumb</code>.</span>
           </div>
           <div class="kv-row">
             <span class="kv-key"><strong>Result:</strong></span>
-            <span class="kv-val">Agent tool calls start in <strong>&lt;10ms</strong> (13&times; faster) with <code>PAGER=cat GIT_PAGER=cat NO_COLOR=1</code> &mdash; zero ZLE noise, zero pager hangs.</span>
+            <span class="kv-val">Agent tool calls start in <strong>~10ms</strong> with <code>PAGER=cat GIT_PAGER=cat NO_COLOR=1</code> &mdash; zero ZLE noise, zero pager hangs.</span>
           </div>
         </div>
       </div>

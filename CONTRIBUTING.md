@@ -155,7 +155,8 @@ grep -rnE "gho_|ghp_|sk-|AIza|AKIA|/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+
 * **`fzf --zsh` overwrites `Tab`:** `enable-fzf-tab` MUST run *after* `source <(fzf --zsh)` so `^I` stays bound to `fzf-tab-complete`.
 * **OMZ & Shell Built-in Alias Collisions:** Never name functions `fgrep` (OMZ grep alias), `gm` (OMZ `git merge`), or on PowerShell collide with `ls`, `cat`, `gc`, `gl`, `gm`.
 * **Ghostty vs `tmux` Prefix:** Ghostty modal Key Tables own `Ctrl+A`; `tmux` owns `Ctrl+B` with `allow-passthrough on` so agent OSC notifications pass through cleanly.
-* **Exact Font Family Names Differ by OS:** macOS CoreText registers `JetBrainsMono Nerd Font Mono` (PostScript: `JetBrainsMonoNFM-Regular`); Linux Fontconfig typically registers `JetBrainsMono Nerd Font`.
+* **Exact Font Family Names Differ by OS & Renderer:** macOS CoreText registers `JetBrainsMono Nerd Font Mono` (PostScript: `JetBrainsMonoNFM-Regular`); Linux Fontconfig registers `JetBrainsMono Nerd Font` (for Ghostty) and `JetBrainsMono Nerd Font Mono` — **VTE/Pango terminals (Ptyxis, GNOME Terminal) MUST use `JetBrainsMono Nerd Font Mono`** or double-width Nerd Font glyphs stretch every ASCII character cell.
+* **Ubuntu `/etc/zsh/zshrc` Global `compinit` & Linuxbrew `brew shellenv` Fork:** Ubuntu runs `compinit` in `/etc/zsh/zshrc` before `~/.zshrc`, blowing past the `<20ms` agent fast-path unless `~/.zshenv` sets `skip_global_compinit=1`. Likewise, set Linuxbrew env vars statically in `os/linux/zsh/os.zsh` instead of forking `brew shellenv` on every shell invocation.
 * **256-Color Terminals:** `TERM_PROGRAM=Apple_Terminal` has no 24-bit truecolor; keep the `fg=8` and `--color=16` fallback intact.
 * **AI TUI Image Paste:** Terminal `Cmd+V` on macOS is text-only; AI CLIs (`agy`, `claude`, `codex`) attach clipboard images via `Ctrl+V`.
 

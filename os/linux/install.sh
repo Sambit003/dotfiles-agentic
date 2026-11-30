@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Linux Dotfiles Installer (Ubuntu/Debian, Fedora, Arch + Ghostty)
+# Linux Dotfiles Installer (Ubuntu/Debian, Fedora, Arch + Ghostty, Ptyxis, GNOME Terminal)
 # Usage: ./os/linux/install.sh [--skip-packages]
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -39,7 +39,36 @@ if [[ "$SKIP_PACKAGES" == "false" ]]; then
   elif command -v pacman >/dev/null 2>&1; then
     sudo pacman -Syu --noconfirm zsh git curl fzf ripgrep fd bat btop jq tmux direnv eza zoxide git-delta lazygit atuin github-cli tealdeer xclip wl-clipboard ttf-jetbrains-mono-nerd ghostty
   fi
-  echo "==> Note: Install any remaining modern tools (atuin, eza, zoxide, git-delta, lazygit, tlrc, gh, ghostty) via Linuxbrew or distro repos if not present."
+
+  # Fill in modern Rust/Go CLIs via Linuxbrew when available (no root required)
+  BREW_BIN="$(command -v brew 2>/dev/null || true)"
+  [[ -z "$BREW_BIN" && -x "/home/linuxbrew/.linuxbrew/bin/brew" ]] && BREW_BIN="/home/linuxbrew/.linuxbrew/bin/brew"
+  if [[ -n "$BREW_BIN" ]]; then
+    echo "==> Installing modern CLIs via Linuxbrew..."
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 "$BREW_BIN" install \
+      atuin bat btop direnv eza fd git-delta lazygit ripgrep tlrc tmux zoxide || true
+  else
+    echo "==> Note: Install any remaining modern tools (atuin, eza, zoxide, git-delta, lazygit, tlrc, gh, ghostty) via Linuxbrew or distro repos if not present."
+  fi
+
+  # Install JetBrainsMono Nerd Font locally if not already registered
+  FC_LIST="/usr/bin/fc-list"
+  [[ -x "$FC_LIST" ]] || FC_LIST="$(command -v fc-list 2>/dev/null || true)"
+  FC_CACHE="/usr/bin/fc-cache"
+  [[ -x "$FC_CACHE" ]] || FC_CACHE="$(command -v fc-cache 2>/dev/null || true)"
+  installed_fonts=""
+  [[ -n "$FC_LIST" ]] && installed_fonts="$("$FC_LIST" : family 2>/dev/null || true)"
+  if [[ -n "$FC_LIST" ]] && ! grep -qi "JetBrainsMono Nerd Font" <<< "$installed_fonts"; then
+    echo "==> Installing JetBrainsMono Nerd Font into ~/.local/share/fonts/JetBrainsMonoNerdFont..."
+    FONT_DIR="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+    mkdir -p "$FONT_DIR"
+    TMP_TAR="$(mktemp /tmp/jbmono-nf.XXXXXX.tar.xz)"
+    if curl -fsSL -L "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz" -o "$TMP_TAR"; then
+      tar -xf "$TMP_TAR" -C "$FONT_DIR" --wildcards '*.ttf'
+      [[ -n "$FC_CACHE" ]] && "$FC_CACHE" -f "$FONT_DIR" || true
+    fi
+    rm -f "$TMP_TAR"
+  fi
 fi
 
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
@@ -56,6 +85,7 @@ echo "==> Linking shared & Linux-specific configs..."
 link_file "$REPO_DIR/shared/ghostty/config.common"      "$HOME/.config/ghostty/config.common"
 link_file "$REPO_DIR/os/linux/ghostty/config"           "$HOME/.config/ghostty/config"
 
+link_file "$REPO_DIR/os/linux/zsh/.zshenv"              "$HOME/.zshenv"
 link_file "$REPO_DIR/os/linux/zsh/os.zsh"               "$HOME/.config/dotfiles/os.zsh"
 link_file "$REPO_DIR/shared/zsh/.zshrc"                 "$HOME/.zshrc"
 link_file "$REPO_DIR/shared/zsh/dev-poweruser.zsh"      "$ZSH_CUSTOM/dev-poweruser.zsh"
@@ -72,6 +102,23 @@ link_file "$REPO_DIR/shared/lazygit/config.yml"         "$HOME/.config/lazygit/c
 link_file "$REPO_DIR/shared/tmux/tmux.common.conf"      "$HOME/.config/tmux/tmux.common.conf"
 link_file "$REPO_DIR/os/linux/tmux/tmux.conf"           "$HOME/.config/tmux/tmux.conf"
 
-command -v atuin >/dev/null 2>&1 && atuin import zsh >/dev/null 2>&1 || true
+# Also install Catppuccin Mocha profiles for detected Linux native terminals
+if [[ -x "$REPO_DIR/os/linux/ptyxis/install-ptyxis-profile.sh" ]]; then
+  echo "==> Configuring GNOME Ptyxis (if installed)..."
+  "$REPO_DIR/os/linux/ptyxis/install-ptyxis-profile.sh"
+fi
+if [[ -x "$REPO_DIR/os/linux/gnome-terminal/install-gnome-terminal-profile.sh" ]]; then
+  echo "==> Configuring GNOME Terminal (if installed)..."
+  "$REPO_DIR/os/linux/gnome-terminal/install-gnome-terminal-profile.sh"
+fi
 
-echo "==> Linux install complete! Run 'chsh -s $(which zsh)' if Zsh isn't your default shell."
+command -v atuin >/dev/null 2>&1 && atuin import zsh >/dev/null 2>&1 || true
+command -v tldr  >/dev/null 2>&1 && tldr --update >/dev/null 2>&1 || true
+
+echo ""
+echo "==> Linux install complete!"
+echo "    1. Add personal Git identity to ~/.gitconfig.local if not set:"
+echo "       git config --file ~/.gitconfig.local user.name 'Your Name'"
+echo "       git config --file ~/.gitconfig.local user.email 'you@example.com'"
+echo "    2. Run 'chsh -s $(command -v zsh)' if Zsh isn't your default shell."
+echo "    3. Validate Ghostty: ghostty +validate-config"
