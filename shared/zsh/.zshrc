@@ -3,7 +3,11 @@
 # ==============================================================================
 typeset -U path PATH fpath FPATH
 
-export LANG="${LANG:-en_US.UTF-8}"
+case "${LANG:-}" in
+  ""|C|POSIX) export LANG="en_US.UTF-8" ;;
+  *[Uu][Tt][Ff]-8*|*[Uu][Tt][Ff]8*) export LANG ;;
+  *) export LANG="${LANG%%.*}.UTF-8" ;;
+esac
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
