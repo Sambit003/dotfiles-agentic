@@ -38,9 +38,10 @@ cd ~/dotfiles
 3. Remind the user: inside Ghostty AI TUIs (`agy`, `claude`, `codex`), paste **images** with **`Ctrl + V`** (since `Cmd + V` is text-only paste in macOS terminals).
 
 #### Linux (Ubuntu/Debian, Fedora, Arch)
-1. Ensure **JetBrainsMono Nerd Font** is installed (`fc-list | grep -i jetbrains`).
-2. Ensure modern Rust/Go CLIs not in older apt repos (`atuin`, `eza`, `zoxide`, `git-delta`, `lazygit`, `tlrc`, `gh`, `ghostty`) are installed via distro packages, cargo, or Linuxbrew.
-3. Make Zsh default if needed: `chsh -s "$(which zsh)"`.
+1. **Native terminals auto-configured:** `./install.sh` automatically installs and activates the Catppuccin Mocha profile (`JetBrainsMono Nerd Font Mono 14`, silent audible bell, visual bell, confirm-before-close) for **GNOME Ptyxis** (Ubuntu 25.10+/26.04, Fedora 41+) and **GNOME Terminal** when detected. Open a new window/tab to see the profile.
+2. **Fonts & Ghostty snap:** Ensure **JetBrainsMono Nerd Font** is installed (`fc-list | grep -i jetbrains` and `ghostty +list-fonts | grep -i jetbrains`). If Ghostty is installed via Snap alongside Linuxbrew Fontconfig, clear stale `~/.cache/fontconfig/*` and run `ghostty +list-fonts` once if newly installed fonts do not appear.
+3. **Modern CLIs:** `./install.sh` installs distro packages (`apt`/`dnf`/`pacman`) and fills in modern Rust/Go CLIs (`atuin`, `eza`, `zoxide`, `git-delta`, `lazygit`, `tlrc`, `tmux`, `bat`, `fd`, `rg`, `btop`, `direnv`) via Linuxbrew when present.
+4. Make Zsh default if needed: `chsh -s "$(command -v zsh)"`.
 
 #### Windows (WSL2 + Windows Terminal)
 1. Run `./install.sh` **inside WSL2**.

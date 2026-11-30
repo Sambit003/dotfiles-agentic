@@ -23,7 +23,7 @@ cd ~/dotfiles
 | Platform | Terminal | Config Folder | Cheat Sheet (Markdown) | Cheat Sheet (PDF) |
 | :--- | :--- | :--- | :--- | :--- |
 | **macOS** *(Apple Silicon & Intel)* | Ghostty 1.4+ & Apple Terminal.app | [`os/macos/`](./os/macos) | [`cheatsheets/macos.md`](./cheatsheets/macos.md) | [`macOS-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/macOS-Ghostty-Zsh-CheatSheet.pdf) |
-| **Linux** *(Ubuntu/Debian/Fedora/Arch)* | Ghostty 1.4+ | [`os/linux/`](./os/linux) | [`cheatsheets/linux.md`](./cheatsheets/linux.md) | [`Linux-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Linux-Ghostty-Zsh-CheatSheet.pdf) |
+| **Linux** *(Ubuntu/Debian/Fedora/Arch)* | Ghostty 1.4+, Ptyxis & GNOME Terminal | [`os/linux/`](./os/linux) | [`cheatsheets/linux.md`](./cheatsheets/linux.md) | [`Linux-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Linux-Ghostty-Zsh-CheatSheet.pdf) |
 | **Windows (WSL2)** | Windows Terminal | [`os/windows-wsl/`](./os/windows-wsl) | [`cheatsheets/windows-wsl.md`](./cheatsheets/windows-wsl.md) | [`Windows-WSL-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Windows-WSL-Zsh-CheatSheet.pdf) |
 
 ---

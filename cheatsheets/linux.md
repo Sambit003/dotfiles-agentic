@@ -1,4 +1,4 @@
-# Linux Power-User & Agentic Cheat Sheet (Ghostty 1.4 + Zsh)
+# Linux Power-User & Agentic Cheat Sheet (Ghostty 1.4, Ptyxis, GNOME Terminal + Zsh)
 
 > **Printable PDF:** [`pdf/Linux-Ghostty-Zsh-CheatSheet.pdf`](./pdf/Linux-Ghostty-Zsh-CheatSheet.pdf)
 
@@ -7,12 +7,14 @@
 | Area | Shortcut / Command | Behavior |
 | :--- | :--- | :--- |
 | **Ghostty** | `Ctrl + Shift + P` / `Ctrl + Shift + ,` | Command Palette / live reload Ghostty config |
+| **Ghostty** | `Ctrl + Shift + C` / `Ctrl + Shift + V` | Copy / paste text in Ghostty (Wayland & X11) |
 | **Ghostty** | `Ctrl + Shift + D` / `Ctrl + Shift + E` / `Ctrl + Shift + Enter` | Split right / split down / zoom or unzoom active split |
 | **Ghostty** | `Ctrl + Alt + H/J/K/L` | Navigate splits (Vim keys) |
 | **Ghostty** | `Ctrl + Alt + Arrows` | Resize active split (30px step) |
 | **Ghostty** | `Ctrl + Shift + F` / `Ctrl + Shift + S` | Native scrollback search / open 100MB scrollback in `$EDITOR` |
 | **Ghostty** | `Ctrl + Shift + Up` / `Down` / `Left` / `Right` | Jump between prompts (OSC 133) / switch tabs |
-| **Ghostty** | `Ctrl + Shift + R` / `Shift + Enter` | Rename tab / insert newline in AI CLIs & REPLs |
+| **Ghostty** | `Ctrl + Shift + R` / `Shift + Enter` / `Ctrl + V` (AI TUIs) | Rename tab / insert newline / paste clipboard **image** in `agy`, `claude`, `codex` |
+| **Native Terms** | Ptyxis & GNOME Terminal (`Catppuccin Mocha` + `t` tmux) | Catppuccin Mocha + `JetBrainsMono Nerd Font Mono 14`, silent bell, visual alert; use `t` (`tmux`, `Ctrl+B`) for splits |
 | **Key Table** | `Ctrl + A` then `\|` `-` `h/j/k/l` `z` `=` `x` | Tmux-style modal splits, focus, zoom, equalize, close (`Ctrl+A` ×2 = line start) |
 | **Key Table** | `Ctrl + A` then `Shift + R` | Persistent Resize Mode (`h/j/k/l` or Arrows, `=`, `Esc` exit) |
 | **Completion** | `Tab` / `<` `>` | `fzf-tab` fuzzy menu with live `eza`, `bat`, `delta`, and `ps` previews |
