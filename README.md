@@ -13,7 +13,8 @@ cd ~/dotfiles
 ```
 
 > **Using an AI coding agent (`agy`, `claude`, `codex`, `opencode`, `gemini`, `copilot`)?**
-> Point your agent to [`AGENT_HANDOFF.md`](./AGENT_HANDOFF.md) — it contains the full OS-aware, idempotent, verification-driven runbook.
+> * **Set up a machine:** point your agent to [`AGENT_HANDOFF.md`](./AGENT_HANDOFF.md).
+> * **Audit an OS, fix issues, or add a native terminal:** point your agent to [`CONTRIBUTING.md`](./CONTRIBUTING.md) (also routed automatically via [`AGENTS.md`](./AGENTS.md)).
 
 ---
 
