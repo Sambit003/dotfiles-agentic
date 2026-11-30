@@ -74,7 +74,12 @@ HIST_STAMPS="yyyy-mm-dd"
 export ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=25
 export ZSH_AUTOSUGGEST_USE_ASYNC=1
-export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6c7086"
+if [[ "${TERM_PROGRAM:-}" == "Apple_Terminal" ]]; then
+  # macOS Terminal.app supports 256 colors (no 24-bit hex truecolor)
+  export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8"
+else
+  export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#6c7086"
+fi
 
 # Strict plugin order: fzf-tab after compinit, zsh-syntax-highlighting LAST
 plugins=(
@@ -136,12 +141,19 @@ bindkey '^[OB' down-line-or-beginning-search
 # ==============================================================================
 # fzf + Atuin + fzf-tab (Catppuccin Mocha Theme + Live Previews)
 # ==============================================================================
-export FZF_DEFAULT_OPTS="\
+if [[ "${TERM_PROGRAM:-}" == "Apple_Terminal" ]]; then
+  # Use Terminal.app's native 16-color Catppuccin Mocha palette cleanly
+  export FZF_DEFAULT_OPTS="--height 50% --layout=reverse --border=rounded --info=inline --color=16"
+  _fzf_tab_color="--color=16"
+else
+  export FZF_DEFAULT_OPTS="\
 --height 50% --layout=reverse --border=rounded --info=inline \
 --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
 --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
 --color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
 --color=selected-bg:#45475a,border:#6c7086"
+  _fzf_tab_color="--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8,selected-bg:#45475a,border:#585b70"
+fi
 
 # Support both `fd` and Debian/Ubuntu's `fdfind`
 _fd_cmd=""
@@ -182,7 +194,8 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':fzf-tab:*' switch-group '<' '>'
 zstyle ':fzf-tab:*' fzf-flags \
   --height=55% --layout=reverse --border=rounded --info=inline-right \
-  --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8,fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc,marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8,selected-bg:#45475a,border:#585b70
+  "$_fzf_tab_color"
+unset _fzf_tab_color
 
 if (( $+commands[eza] )); then
   zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --icons=always --color=always $realpath'

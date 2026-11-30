@@ -72,6 +72,11 @@ link_file "$REPO_DIR/shared/lazygit/config.yml"         "$HOME/.config/lazygit/c
 link_file "$REPO_DIR/shared/tmux/tmux.common.conf"      "$HOME/.config/tmux/tmux.common.conf"
 link_file "$REPO_DIR/os/macos/tmux/tmux.conf"           "$HOME/.config/tmux/tmux.conf"
 
+# Also install Catppuccin Mocha profile for macOS default Terminal.app
+if [[ -x "$REPO_DIR/os/macos/apple-terminal/install-terminal-profile.sh" ]]; then
+  "$REPO_DIR/os/macos/apple-terminal/install-terminal-profile.sh"
+fi
+
 # Import Zsh history into Atuin & warm tldr cache if available
 command -v atuin >/dev/null 2>&1 && atuin import zsh >/dev/null 2>&1 || true
 command -v tldr  >/dev/null 2>&1 && tldr --update >/dev/null 2>&1 || true
