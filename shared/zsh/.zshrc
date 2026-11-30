@@ -1,7 +1,7 @@
 # ==============================================================================
 # Core Toolchains & OS Environment (Silent — loaded for human & agent shells)
 # ==============================================================================
-typeset -U path PATH
+typeset -U path PATH fpath FPATH
 
 export LANG="${LANG:-en_US.UTF-8}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -61,6 +61,7 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
 HYPHEN_INSENSITIVE="true"
+ZSH_DISABLE_COMPFIX="true"
 zstyle ':omz:update' mode auto
 zstyle ':omz:update' frequency 13
 
@@ -176,11 +177,23 @@ _bat_cmd=""
 [[ -n "$_bat_cmd" ]] && export FZF_CTRL_T_OPTS="--preview '${_bat_cmd} -n --color=always --line-range :300 {}'"
 (( $+commands[eza] )) && export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always --icons=always {}'"
 
+# Cache static CLI shell-init output (auto-refreshes whenever binary updates)
+_dotfiles_cached_eval() {
+  local name="$1" bin="$2"; shift 2
+  (( $+commands[$bin] )) || return 0
+  local cache="${XDG_CACHE_HOME}/dotfiles/${name}.zsh"
+  if [[ ! -s "$cache" || "${commands[$bin]}" -nt "$cache" ]]; then
+    mkdir -p "${cache:h}"
+    "$@" >| "$cache"
+  fi
+  source "$cache"
+}
+
 # Load fzf keybindings (Ctrl+T files, Alt+C dirs) & completion
-(( $+commands[fzf] )) && source <(fzf --zsh)
+_dotfiles_cached_eval fzf fzf fzf --zsh
 
 # Atuin (SQLite fuzzy history on Ctrl+R; keeps Up/Down as inline prefix search)
-(( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
+_dotfiles_cached_eval atuin atuin atuin init zsh --disable-up-arrow
 
 # Re-bind Tab to fzf-tab after `fzf --zsh` so Tab triggers fzf-tab previews
 (( $+functions[enable-fzf-tab] )) && enable-fzf-tab
@@ -216,9 +229,10 @@ zstyle ':fzf-tab:complete:git-(checkout|switch|merge|rebase):*' fzf-preview \
 # ==============================================================================
 # Zoxide, direnv, Interactive Runtime Hooks, Powerlevel10k & Local Overrides
 # ==============================================================================
-(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
-(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
+_dotfiles_cached_eval zoxide zoxide zoxide init zsh
+_dotfiles_cached_eval direnv direnv direnv hook zsh
 (( $+commands[pyenv] ))  && eval "$(pyenv init --no-rehash -)"
+unset -f _dotfiles_cached_eval
 [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
 
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

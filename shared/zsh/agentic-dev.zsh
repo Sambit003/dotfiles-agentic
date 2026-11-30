@@ -133,6 +133,8 @@ snap() {
 
 adiff() {
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "Not inside a git repo"; return 1; }
+  local -a pager_cmd=(less -R)
+  (( $+commands[delta] )) && pager_cmd=(delta)
   {
     git diff "$@"
     local f
@@ -140,7 +142,7 @@ adiff() {
       [[ -z "$f" ]] && continue
       git diff --no-index -- /dev/null "$f" 2>/dev/null
     done < <(git ls-files --others --exclude-standard)
-  } | delta
+  } | "${pager_cmd[@]}"
 }
 
 astat() {
