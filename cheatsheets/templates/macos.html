@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ghostty 1.4 + Zsh Power-User Cheat Sheet</title>
+  <style>
+    @page {
+      size: Letter portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --base: #1e1e2e;
+      --mantle: #181825;
+      --crust: #11111b;
+      --surface0: #313244;
+      --surface1: #45475a;
+      --surface2: #585b70;
+      --overlay0: #6c7086;
+      --overlay1: #7f849c;
+      --subtext0: #a6adc8;
+      --subtext1: #bac2de;
+      --text: #cdd6f4;
+      --lavender: #b4befe;
+      --blue: #89b4fa;
+      --sapphire: #74c7ec;
+      --sky: #89dceb;
+      --teal: #94e2d5;
+      --green: #a6e3a1;
+      --yellow: #f9e2af;
+      --peach: #fab387;
+      --maroon: #eba0ac;
+      --red: #f38ba8;
+      --mauve: #cba6f7;
+      --pink: #f5c2e7;
+      --rosewater: #f5e0dc;
+    }
+
+    body {
+      background: var(--base);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.4;
+    }
+
+    .page {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.36in 0.46in 0.36in;
+      background: var(--base);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      overflow: hidden;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--surface1);
+    }
+
+    .title-block h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .title-block h1 span {
+      color: var(--mauve);
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 8.4pt;
+      color: var(--subtext0);
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: flex-end;
+      max-width: 260px;
+    }
+
+    .pill {
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-size: 7pt;
+      font-weight: 600;
+      padding: 2.5px 7px;
+      border-radius: 999px;
+      background: var(--surface0);
+      border: 1px solid var(--surface1);
+      color: var(--lavender);
+    }
+
+    .pill.mauve { color: var(--mauve); }
+    .pill.green { color: var(--green); }
+    .pill.peach { color: var(--peach); }
+    .pill.sky   { color: var(--sky); }
+
+    /* Section title */
+    .section-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--mauve);
+    }
+
+    /* Master Quick Reference Table */
+    table.quick-ref {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--mantle);
+      border: 1px solid var(--surface1);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 7.75pt;
+      line-height: 1.28;
+    }
+
+    table.quick-ref thead th {
+      background: var(--crust);
+      color: var(--subtext1);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 7pt;
+      text-align: left;
+      padding: 6.5px 9px;
+      border-bottom: 1px solid var(--surface1);
+    }
+
+    table.quick-ref tbody td {
+      padding: 3.7px 9px;
+      border-bottom: 1px solid rgba(69, 71, 90, 0.45);
+      vertical-align: middle;
+    }
+
+    table.quick-ref tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.quick-ref tbody tr:nth-child(even) {
+      background: rgba(49, 50, 68, 0.22);
+    }
+
+    .col-area {
+      width: 14%;
+      white-space: nowrap;
+    }
+
+    .col-keys {
+      width: 40%;
+    }
+
+    .col-desc {
+      width: 46%;
+      color: var(--subtext1);
+    }
+
+    /* Area badges */
+    .area-badge {
+      display: inline-block;
+      font-size: 6.9pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .area-ghostty    { background: rgba(203, 166, 247, 0.14); color: var(--mauve); border-color: rgba(203, 166, 247, 0.3); }
+    .area-modal      { background: rgba(245, 194, 231, 0.14); color: var(--pink); border-color: rgba(245, 194, 231, 0.3); }
+    .area-completion { background: rgba(137, 180, 250, 0.14); color: var(--blue); border-color: rgba(137, 180, 250, 0.3); }
+    .area-history    { background: rgba(250, 179, 135, 0.14); color: var(--peach); border-color: rgba(250, 179, 135, 0.3); }
+    .area-suggest    { background: rgba(148, 226, 213, 0.14); color: var(--teal); border-color: rgba(148, 226, 213, 0.3); }
+    .area-nav        { background: rgba(166, 227, 161, 0.14); color: var(--green); border-color: rgba(166, 227, 161, 0.3); }
+    .area-search     { background: rgba(137, 220, 235, 0.14); color: var(--sky); border-color: rgba(137, 220, 235, 0.3); }
+    .area-git        { background: rgba(243, 139, 168, 0.14); color: var(--red); border-color: rgba(243, 139, 168, 0.3); }
+    .area-ops        { background: rgba(249, 226, 175, 0.14); color: var(--yellow); border-color: rgba(249, 226, 175, 0.3); }
+    .area-maint      { background: rgba(180, 190, 254, 0.14); color: var(--lavender); border-color: rgba(180, 190, 254, 0.3); }
+
+    /* Keycaps & Code */
+    kbd {
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-size: 7.4pt;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface0);
+      border: 1px solid var(--surface2);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 4.5px;
+      white-space: nowrap;
+    }
+
+    code {
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-size: 7.5pt;
+      color: var(--teal);
+      background: rgba(49, 50, 68, 0.75);
+      padding: 1px 4px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .sep {
+      color: var(--overlay0);
+      margin: 0 3px;
+      font-weight: 600;
+    }
+
+    /* Page 2 Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .card {
+      background: var(--mantle);
+      border: 1px solid var(--surface1);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--surface0);
+    }
+
+    .card-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.mauve { background: var(--mauve); }
+    .dot.pink  { background: var(--pink); }
+    .dot.blue  { background: var(--blue); }
+    .dot.green { background: var(--green); }
+    .dot.peach { background: var(--peach); }
+    .dot.yellow { background: var(--yellow); }
+
+    .card-tag {
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-size: 6.8pt;
+      color: var(--overlay1);
+      background: var(--crust);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--surface0);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+      font-size: 8pt;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kv-key {
+      flex-shrink: 0;
+    }
+
+    .kv-val {
+      color: var(--subtext1);
+      text-align: right;
+      font-size: 7.8pt;
+    }
+
+    .subhead {
+      font-size: 7.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--mauve);
+      margin-top: 3px;
+    }
+
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      font-size: 7.6pt;
+    }
+
+    .path-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px;
+      background: var(--crust);
+      border-radius: 5px;
+      border: 1px solid var(--surface0);
+    }
+
+    .path-item.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .path-label {
+      color: var(--subtext0);
+      font-weight: 600;
+      font-size: 7.2pt;
+      white-space: nowrap;
+    }
+
+    .path-val {
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-size: 6.8pt;
+      color: var(--lavender);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--surface0);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.2pt;
+      color: var(--overlay1);
+      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+    }
+
+    .tip-strip {
+      margin-top: 11px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(137, 180, 250, 0.08);
+      border: 1px solid rgba(137, 180, 250, 0.25);
+      font-size: 7.8pt;
+      color: var(--subtext1);
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tip-strip strong {
+      color: var(--blue);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================= PAGE 1 ============================= -->
+  <div class="page">
+    <div class="header">
+      <div class="title-block">
+        <h1>Ghostty 1.4 <span>+</span> Zsh Power-User Cheat Sheet</h1>
+        <div class="subtitle">macOS &middot; Catppuccin Mocha &middot; JetBrainsMono Nerd Font Mono &middot; ~130ms Zsh</div>
+      </div>
+      <div class="stack-pills">
+        <span class="pill mauve">Ghostty 1.4</span>
+        <span class="pill">fzf-tab</span>
+        <span class="pill peach">Atuin</span>
+        <span class="pill green">zoxide</span>
+        <span class="pill sky">bat &middot; eza &middot; fd &middot; rg</span>
+        <span class="pill mauve">delta &middot; lazygit</span>
+      </div>
+    </div>
+
+    <div class="section-title">Quick Reference</div>
+
+    <table class="quick-ref">
+      <thead>
+        <tr>
+          <th class="col-area">Area</th>
+          <th class="col-keys">Shortcut / Command</th>
+          <th class="col-desc">Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Opt</kbd>+<kbd>`</kbd></td>
+          <td>Global drop-down Quick Terminal (from any macOS app)</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd></td>
+          <td>Command Palette / live reload Ghostty config</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Cmd</kbd>+<kbd>D</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></td>
+          <td>Split right / split down / zoom or unzoom active split</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Cmd</kbd>+<kbd>Opt</kbd>+<kbd>H/J/K/L</kbd><span class="sep">or</span><kbd>Arrows</kbd></td>
+          <td>Navigate splits (Vim keys or Arrow keys)</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Cmd</kbd>+<kbd>Ctrl</kbd>+<kbd>Arrows</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Ctrl</kbd>+<kbd>=</kbd></td>
+          <td>Resize active split (30px step) / equalize all splits</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Cmd</kbd>+<kbd>F</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+          <td>Native scrollback search / dump full scrollback to <code>$EDITOR</code></td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Cmd</kbd>+<kbd>Up</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Down</kbd><span class="sep">/</span><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td>
+          <td>Jump between shell prompts (OSC 133) / rename tab</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Ghostty</span></td>
+          <td><kbd>Shift</kbd>+<kbd>Enter</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>V</kbd> (AI TUIs)</td>
+          <td>Insert newline / paste clipboard <strong>image</strong> in agy, claude, codex</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-modal">Key Table</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>|</kbd> <kbd>-</kbd> <kbd>h/j/k/l</kbd> <kbd>z</kbd> <kbd>x</kbd></td>
+          <td>Tmux-style modal splits, focus, zoom, close (<kbd>Ctrl</kbd>+<kbd>A</kbd>&times;2 = line start)</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-modal">Key Table</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Shift</kbd>+<kbd>R</kbd></td>
+          <td>Persistent Resize Mode (<kbd>h/j/k/l</kbd>, <kbd>=</kbd>, <kbd>Esc</kbd> to exit)</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-completion">Completion</span></td>
+          <td><kbd>Tab</kbd><span class="sep">/</span><kbd>&lt;</kbd> <kbd>&gt;</kbd></td>
+          <td><code>fzf-tab</code> fuzzy menu with live file, dir, Git diff &amp; process previews</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-history">History</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>R</kbd><span class="sep">/</span><kbd>Up</kbd> <kbd>Down</kbd></td>
+          <td>Atuin fuzzy SQLite history (tap again to filter scope) / prefix search</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-history">History</span></td>
+          <td>Leading <code>&lt;space&gt;cmd</code></td>
+          <td>Exclude sensitive commands/tokens from Zsh &amp; Atuin history</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-suggest">Suggestions</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Space</kbd><span class="sep">/</span><kbd>Right</kbd><span class="sep">/</span><kbd>Left Opt</kbd>+<kbd>Right</kbd></td>
+          <td>Accept full inline autosuggestion / accept word-by-word</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-nav">Navigation</span></td>
+          <td><code>z &lt;part&gt;</code><span class="sep">/</span><code>zi</code><span class="sep">/</span><kbd>Left Opt</kbd>+<kbd>C</kbd></td>
+          <td><code>zoxide</code> smart jump / interactive jump / <code>fzf</code> fuzzy directory cd</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-nav">Navigation</span></td>
+          <td><code>..</code> <code>...</code> <code>....</code><span class="sep">/</span><code>d</code><span class="sep">/</span><code>mkcd &lt;dir&gt;</code></td>
+          <td>Quick parent jumps / directory stack / create &amp; enter directory</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-search">Search &amp; Edit</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>T</kbd><span class="sep">/</span><code>ff</code><span class="sep">/</span><code>frg &lt;q&gt;</code></td>
+          <td><code>fzf</code> file insert / fuzzy open file / live <code>rg</code> &rarr; open at exact line</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-search">Search &amp; Edit</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>X</kbd> <kbd>Ctrl</kbd>+<kbd>E</kbd><span class="sep">/</span><code>cat</code> <code>catp</code></td>
+          <td>Edit long command in Vim / <code>bat</code> syntax-highlighted output &amp; pager</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-git">Git</span></td>
+          <td><code>fbr</code><span class="sep">/</span><code>flog</code><span class="sep">/</span><code>lg</code></td>
+          <td>Fuzzy branch checkout / fuzzy commit diff browser / <code>lazygit</code> TUI</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-git">Git</span></td>
+          <td><code>gs</code><span class="sep">/</span><code>gd</code> <code>gds</code><span class="sep">/</span><code>gl</code> <code>gla</code></td>
+          <td>Short status / <code>delta</code> side-by-side diffs / compact graph logs</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ops">Ops &amp; Files</span></td>
+          <td><code>ls</code> <code>ll</code> <code>la</code> <code>lt</code> <code>lta</code></td>
+          <td><code>eza</code> listings with Nerd Font icons, Git status &amp; directory trees</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ops">Ops &amp; Files</span></td>
+          <td><code>port [n]</code><span class="sep">/</span><code>killport &lt;n&gt;</code><span class="sep">/</span><code>fkill</code></td>
+          <td>List listening TCP ports / kill port listener / fuzzy kill processes</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ops">Ops &amp; Files</span></td>
+          <td><kbd>Esc</kbd> <kbd>Esc</kbd><span class="sep">/</span><code>extract &lt;file&gt;</code><span class="sep">/</span><code>tldr &lt;cmd&gt;</code></td>
+          <td>Prepend <code>sudo</code> / unpack any archive / concise command examples</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-maint">Maintenance</span></td>
+          <td><code>reload</code><span class="sep">/</span><code>zshbench</code><span class="sep">/</span><code>p10k configure</code></td>
+          <td>Restart Zsh cleanly / benchmark startup (5 runs) / customize prompt</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="tip-strip">
+      <div><strong>Auto-Notifications:</strong> Commands &gt;10s finishing in unfocused tabs/splits send a macOS notification.</div>
+      <div><strong>SSH Auto-Fix:</strong> Ghostty injects terminfo/env on SSH automatically &mdash; no broken colors on Linux servers.</div>
+    </div>
+
+    <div class="footer">
+      <span>Ghostty 1.4.0 &middot; Zsh 5.9 &middot; Oh My Zsh + Powerlevel10k</span>
+      <span>Page 1 / 3</span>
+    </div>
+  </div>
+
+  <!-- ============================= PAGE 2 ============================= -->
+  <div class="page">
+    <div class="header">
+      <div class="title-block">
+        <h1>Deep-Dive <span>Workflows</span> &amp; Key Tables</h1>
+        <div class="subtitle">Modal Ghostty Controls &middot; Live fzf-tab Previews &middot; Config Locations</div>
+      </div>
+      <div class="stack-pills">
+        <span class="pill mauve">Prefix: Ctrl+A</span>
+        <span class="pill peach">Left Opt = Alt</span>
+        <span class="pill green">Right Opt = macOS</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Card 1: Tmux-Style Modal Key Table -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot pink"></span>Tmux-Style Modal Table</div>
+          <span class="card-tag">Prefix: Ctrl+A</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Splits &amp; Panes</div>
+          <div class="kv-row"><span class="kv-key"><kbd>|</kbd> or <kbd>\</kbd></span><span class="kv-val">Split right</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>-</kbd></span><span class="kv-val">Split down</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></span><span class="kv-val">Focus left / down / up / right split</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>z</kbd> / <kbd>=</kbd> / <kbd>x</kbd></span><span class="kv-val">Zoom split / equalize / close pane</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Shift</kbd>+<kbd>R</kbd></span><span class="kv-val">Enter persistent <strong>Resize Mode</strong></span></div>
+
+          <div class="subhead">Tabs &amp; Utilities</div>
+          <div class="kv-row"><span class="kv-key"><kbd>c</kbd> / <kbd>n</kbd> / <kbd>p</kbd></span><span class="kv-val">New tab / next tab / previous tab</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>1</kbd>&ndash;<kbd>8</kbd> / <kbd>9</kbd> / <kbd>Tab</kbd></span><span class="kv-val">Jump to tab 1&ndash;8 / last tab</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>,</kbd> / <kbd>f</kbd> / <kbd>s</kbd></span><span class="kv-val">Rename tab / search / scrollback &rarr; editor</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Space</kbd> / <kbd>r</kbd></span><span class="kv-val">Command Palette / reload config</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>A</kbd> (twice)</span><span class="kv-val">Send literal Ctrl+A (line start)</span></div>
+
+          <div class="subhead">Inside Resize Mode (after Ctrl+A &rarr; Shift+R)</div>
+          <div class="kv-row"><span class="kv-key"><kbd>h/j/k/l</kbd> or <kbd>Arrows</kbd></span><span class="kv-val">Resize continuously by 30px</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>=</kbd> / <kbd>Esc</kbd> / <kbd>Enter</kbd></span><span class="kv-val">Equalize / exit Resize Mode</span></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Ghostty Direct macOS Shortcuts -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot mauve"></span>Ghostty 1.4 Native Controls</div>
+          <span class="card-tag">Direct Cmd Keys</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Quick Terminal &amp; Windows</div>
+          <div class="kv-row"><span class="kv-key"><kbd>Opt</kbd>+<kbd>`</kbd></span><span class="kv-val">Global drop-down on active monitor</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>T</kbd> / <kbd>Cmd</kbd>+<kbd>W</kbd></span><span class="kv-val">New tab / close surface (confirms)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Left/Right</kbd></span><span class="kv-val">Switch previous / next tab</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd></span><span class="kv-val">Jump directly to tab 1&ndash;8 / last</span></div>
+
+          <div class="subhead">Splits, Scrollback &amp; Search</div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>D</kbd> / <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span><span class="kv-val">Split right / split down</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>Opt</kbd>+<kbd>H/J/K/L</kbd></span><span class="kv-val">Vim split navigation</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="kv-val">Toggle split zoom</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>F</kbd> / <kbd>Cmd</kbd>+<kbd>G</kbd></span><span class="kv-val">Search scrollback / next match</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span class="kv-val">Open full scrollback (100MB) in editor</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>Up</kbd> / <kbd>Cmd</kbd>+<kbd>Down</kbd></span><span class="kv-val">Jump to previous / next prompt</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>K</kbd> / <kbd>Cmd</kbd>+<kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd></span><span class="kv-val">Clear screen / font zoom &amp; reset</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Cmd</kbd>+<kbd>,</kbd> / <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd></span><span class="kv-val">Open config / reload config live</span></div>
+        </div>
+      </div>
+
+      <!-- Card 3: fzf-tab & Atuin Power Tips -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot blue"></span>fzf-tab &amp; Atuin Intelligence</div>
+          <span class="card-tag">Live Previews</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Smart Tab Previews (Press Tab after...)</div>
+          <div class="kv-row"><span class="kv-key"><code>cd</code> / <code>z</code></span><span class="kv-val">Live <code>eza</code> iconized directory listing</span></div>
+          <div class="kv-row"><span class="kv-key"><code>cat</code> <code>bat</code> <code>vim</code> <code>code</code></span><span class="kv-val">Syntax-highlighted <code>bat</code> file preview</span></div>
+          <div class="kv-row"><span class="kv-key"><code>git add/diff/restore</code></span><span class="kv-val">Colorized <code>delta</code> diff preview</span></div>
+          <div class="kv-row"><span class="kv-key"><code>git checkout/switch</code></span><span class="kv-val">20-commit graph log of each branch</span></div>
+          <div class="kv-row"><span class="kv-key"><code>kill</code> / <code>ps</code></span><span class="kv-val">Live PID, CPU%, MEM%, uptime &amp; cmd</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>&lt;</kbd> / <kbd>&gt;</kbd> inside menu</span><span class="kv-val">Cycle completion groups</span></div>
+
+          <div class="subhead">Atuin History (<kbd>Ctrl</kbd>+<kbd>R</kbd>)</div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>R</kbd> again</span><span class="kv-val">Cycle: Global &rarr; Host &rarr; Session &rarr; Dir &rarr; Repo</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Tab</kbd> / <kbd>Enter</kbd></span><span class="kv-val">Insert command to edit (won't auto-run)</span></div>
+          <div class="kv-row"><span class="kv-key">Local-only &amp; Safe</span><span class="kv-val">No cloud sync; secrets filter enabled</span></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Modern CLI & Dev Helpers -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot green"></span>Modern CLI &amp; Dev Helpers</div>
+          <span class="card-tag">Installed Tools</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Daily Drivers</div>
+          <div class="kv-row"><span class="kv-key"><code>eza</code> (<code>ls/ll/la/lt</code>)</span><span class="kv-val">Icons + Git flags (pipe-safe <code>auto</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>bat</code> (<code>cat</code> / <code>man</code>)</span><span class="kv-val">Catppuccin code &amp; colored man pages</span></div>
+          <div class="kv-row"><span class="kv-key"><code>fd</code> &amp; <code>rg</code></span><span class="kv-val">Ultra-fast file &amp; text search (powers <code>fzf</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>delta</code> &amp; <code>lg</code></span><span class="kv-val">Side-by-side Git diffs + <code>lazygit</code> TUI</span></div>
+          <div class="kv-row"><span class="kv-key"><code>direnv</code> &amp; <code>tldr</code></span><span class="kv-val">Auto-load <code>.envrc</code> &middot; 7,700 offline examples</span></div>
+          <div class="kv-row"><span class="kv-key"><code>btop</code> (<code>top</code>) &amp; <code>jq</code></span><span class="kv-val">System monitor &amp; JSON processor</span></div>
+
+          <div class="subhead">Quick Config &amp; Network Aliases</div>
+          <div class="kv-row"><span class="kv-key"><code>ghostty-config</code></span><span class="kv-val">Edit Ghostty config in <code>$EDITOR</code></span></div>
+          <div class="kv-row"><span class="kv-key"><code>zsh-config</code> / <code>dev-config</code></span><span class="kv-val">Edit <code>~/.zshrc</code> / custom helpers</span></div>
+          <div class="kv-row"><span class="kv-key"><code>localip</code> / <code>myip</code> / <code>path</code></span><span class="kv-val">LAN IP / Public IP / clean <code>$PATH</code> list</span></div>
+        </div>
+      </div>
+
+      <!-- Card 5: Config Files Map (Full Width) -->
+      <div class="card full-width">
+        <div class="card-header">
+          <div class="card-title"><span class="dot yellow"></span>Configuration Files Map</div>
+          <span class="card-tag">All Tracked &amp; Backed Up</span>
+        </div>
+        <div class="paths-grid">
+          <div class="path-item span-2"><span class="path-label">Ghostty 1.4 Config</span><span class="path-val">~/Library/Application Support/com.mitchellh.ghostty/config.ghostty</span></div>
+          <div class="path-item"><span class="path-label">Zsh Main</span><span class="path-val">~/.zshrc</span></div>
+          <div class="path-item"><span class="path-label">Dev &amp; Agentic Helpers</span><span class="path-val">~/.oh-my-zsh/custom/{dev-poweruser,agentic-dev}.zsh</span></div>
+          <div class="path-item"><span class="path-label">Git + Delta</span><span class="path-val">~/.gitconfig</span></div>
+          <div class="path-item"><span class="path-label">Atuin History</span><span class="path-val">~/.config/atuin/config.toml</span></div>
+          <div class="path-item"><span class="path-label">Lazygit &amp; tmux</span><span class="path-val">~/.config/{lazygit/config.yml,tmux/tmux.conf}</span></div>
+          <div class="path-item"><span class="path-label">Bat &amp; P10k</span><span class="path-val">~/.config/bat/config &middot; ~/.p10k.zsh</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Edit anytime: ghostty-config &middot; zsh-config &middot; dev-config &middot; reload</span>
+      <span>Page 2 / 3</span>
+    </div>
+  </div>
+
+  <!-- ============================= PAGE 3 ============================= -->
+  <div class="page">
+    <div class="header">
+      <div class="title-block">
+        <h1>Human <span>+</span> Agent Power Workflows</h1>
+        <div class="subtitle">Parallel Worktrees &middot; &lt;10ms Agent Fast Path &middot; Context Bridge &middot; tmux &amp; gh CLI</div>
+      </div>
+      <div class="stack-pills">
+        <span class="pill mauve">agy &middot; claude &middot; codex</span>
+        <span class="pill sky">opencode &middot; gemini &middot; copilot</span>
+        <span class="pill green">gh &middot; tmux 3.8</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Card 1: Auto-Titled Agent Launchers -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot mauve"></span>Auto-Titled Agent Launchers</div>
+          <span class="card-tag">OSC 2 Tab Labels</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Auto-labels Ghostty tab as agent &middot; repo/branch</div>
+          <div class="kv-row"><span class="kv-key"><code>ag [args]</code></span><span class="kv-val">Launch <strong>Antigravity CLI</strong> (<code>agy</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>cc [args]</code></span><span class="kv-val">Launch <strong>Claude Code</strong> (<code>claude</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>cx [args]</code></span><span class="kv-val">Launch <strong>Codex CLI</strong> (<code>codex</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>oc [args]</code></span><span class="kv-val">Launch <strong>OpenCode</strong> (<code>opencode</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gmi [args]</code></span><span class="kv-val">Launch <strong>Gemini CLI</strong> (<code>gemini</code>)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>cpai [args]</code></span><span class="kv-val">Launch <strong>GitHub Copilot CLI</strong></span></div>
+          <div class="subhead">Ghostty Multi-Agent Alerts</div>
+          <div class="kv-row"><span class="kv-key"><code>bell-features</code></span><span class="kv-val">System alert + Dock bounce + title badge</span></div>
+          <div class="kv-row"><span class="kv-key"><code>window-subtitle</code></span><span class="kv-val">Shows active worktree path in titlebar</span></div>
+          <div class="kv-row"><span class="kv-key"><code>confirm-close-surface</code></span><span class="kv-val">Protects running agents from <kbd>Cmd</kbd>+<kbd>W</kbd></span></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Parallel Multi-Agent Git Worktrees -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot green"></span>Parallel Git Worktrees</div>
+          <span class="card-tag">Zero File Clashes</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Run 2&ndash;6 Agents Simultaneously in One Repo</div>
+          <div class="kv-row"><span class="kv-key"><code>gwa &lt;branch&gt;</code></span><span class="kv-val">Create sibling worktree + copy <code>.env*</code> + cd</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gwa &lt;br&gt; cc</code></span><span class="kv-val">Spin up worktree &amp; launch agent immediately</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gwo</code></span><span class="kv-val">Fuzzy-switch worktrees (status + log preview)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gwd</code></span><span class="kv-val">Fuzzy multi-select &amp; remove finished worktrees</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gwl</code></span><span class="kv-val">List all active worktrees &amp; branches</span></div>
+          <div class="subhead">Recommended Multi-Agent Flow</div>
+          <div class="kv-row"><span class="kv-key">1. <kbd>Cmd</kbd>+<kbd>D</kbd></span><span class="kv-val">Split Ghostty pane side-by-side</span></div>
+          <div class="kv-row"><span class="kv-key">2. <code>gwa feat/auth cc</code></span><span class="kv-val">Agent 1 works isolated on <code>feat/auth</code></span></div>
+          <div class="kv-row"><span class="kv-key">3. <code>gwa fix/api cx</code></span><span class="kv-val">Agent 2 works isolated on <code>fix/api</code></span></div>
+          <div class="kv-row"><span class="kv-key">4. <code>adiff</code> &rarr; <code>gwd</code></span><span class="kv-val">Review via <code>delta</code>, merge, then clean up</span></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Human <-> Agent Safety & Context Bridge -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot peach"></span>Safety &amp; Context Bridge</div>
+          <span class="card-tag">Review &amp; Prompt Fast</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Checkpoint &amp; Review Agent Edits</div>
+          <div class="kv-row"><span class="kv-key"><code>snap [msg]</code></span><span class="kv-val">Non-destructive Git checkpoint (keeps tree intact)</span></div>
+          <div class="kv-row"><span class="kv-key"><code>adiff</code></span><span class="kv-val">Full diff (tracked + untracked files) in <code>delta</code></span></div>
+          <div class="kv-row"><span class="kv-key"><code>astat</code></span><span class="kv-val">Compact summary of staged, edited &amp; new files</span></div>
+          <div class="subhead">Feed Clean Context to Any Agent (macOS Clipboard)</div>
+          <div class="kv-row"><span class="kv-key"><code>clip-file &lt;f...&gt;</code></span><span class="kv-val">Copy files in Markdown fences + token estimate</span></div>
+          <div class="kv-row"><span class="kv-key"><code>clip-diff [--staged]</code></span><span class="kv-val">Copy clean <code>--no-color</code> diff + token count</span></div>
+          <div class="kv-row"><span class="kv-key"><code>clip-tree [depth]</code></span><span class="kv-val">Copy <code>.gitignore</code>-clean tree (default depth 3)</span></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Detachable tmux & GitHub CLI -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="dot blue"></span>tmux &amp; GitHub CLI (gh)</div>
+          <span class="card-tag">Prefix: Ctrl+B</span>
+        </div>
+        <div class="kv-list">
+          <div class="subhead">Persistent Overnight / SSH Sessions (No Ctrl+A Clash)</div>
+          <div class="kv-row"><span class="kv-key"><code>t [name]</code> / <code>tl</code> / <code>ta</code></span><span class="kv-val">Attach/create session / list / fuzzy-attach</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>|</kbd> <kbd>-</kbd> <kbd>c</kbd></span><span class="kv-val">Split right / split down / new window</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>h/j/k/l</kbd></span><span class="kv-val">Vim pane focus (<kbd>H/J/K/L</kbd> to resize)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>d</kbd> / <kbd>r</kbd></span><span class="kv-val">Detach (agents keep running!) / reload config</span></div>
+          <div class="subhead">GitHub CLI (<code>gh</code>) Autonomous PR &amp; CI Loop</div>
+          <div class="kv-row"><span class="kv-key"><code>gh auth login</code></span><span class="kv-val">One-time auth so agents can inspect PRs/CI</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gh pr create</code> / <code>checks</code></span><span class="kv-val">Create PRs &amp; watch CI status from CLI</span></div>
+          <div class="kv-row"><span class="kv-key"><code>gh run view --log-failed</code></span><span class="kv-val">Hand failing CI logs straight to an agent</span></div>
+        </div>
+      </div>
+
+      <!-- Card 5: Agent-Shell Fast Path Architecture -->
+      <div class="card full-width">
+        <div class="card-header">
+          <div class="card-title"><span class="dot yellow"></span>Agent-Shell Fast Path (&lt;10ms Subshells)</div>
+          <span class="card-tag">Automatic in ~/.zshrc</span>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key"><strong>How it works:</strong></span>
+            <span class="kv-val"><code>~/.zshrc</code> loads all runtimes (Node 24, <code>pyenv</code>, Bun, pnpm, proto, <code>gh</code>, <code>tmux</code>) first, then exits early for <code>TERM=dumb</code> / agent subshells.</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key"><strong>Result:</strong></span>
+            <span class="kv-val">Agent tool calls start in <strong>&lt;10ms</strong> (13&times; faster) with <code>PAGER=cat GIT_PAGER=cat NO_COLOR=1</code> &mdash; zero ZLE noise, zero pager hangs.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Human + Agent = 🔥 &middot; tmux passthrough enabled for OSC notifications</span>
+      <span>Page 3 / 3</span>
+    </div>
+  </div>
+
+</body>
+</html>

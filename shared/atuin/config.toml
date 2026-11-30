@@ -1,0 +1,13 @@
+# Atuin local SQLite shell history configuration (privacy-first, no cloud sync)
+search_mode = "fuzzy"
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "directory"
+style = "compact"
+inline_height = 20
+show_preview = true
+show_help = true
+enter_accept = false
+secrets_filter = true
+workspaces = true
+update_check = false
+auto_sync = false

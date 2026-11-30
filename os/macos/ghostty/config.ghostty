@@ -1,0 +1,37 @@
+# ==============================================================================
+# Ghostty 1.4+ macOS-Specific Configuration
+# Loads shared Catppuccin Mocha, scrollback, alerts, and Ctrl+A Key Tables
+# ==============================================================================
+config-file = config.common
+
+# --- macOS Typography & Titlebar ----------------------------------------------
+font-family = JetBrainsMono Nerd Font Mono
+font-thicken = true
+macos-titlebar-style = transparent
+
+# --- macOS Ergonomics & Session Persistence -----------------------------------
+# Left Option = Alt (word jump & fzf Opt+C); Right Option = macOS special chars
+macos-option-as-alt = left
+window-save-state = always
+quit-after-last-window-closed = false
+quick-terminal-space-behavior = move
+
+# --- Global Quick Terminal (Option + `, zero conflict with Cmd+` or Ctrl+`) ---
+keybind = global:opt+grave_accent=toggle_quick_terminal
+
+# --- macOS Cmd Keybindings ----------------------------------------------------
+keybind = super+ctrl+arrow_left=resize_split:left,30
+keybind = super+ctrl+arrow_right=resize_split:right,30
+keybind = super+ctrl+arrow_up=resize_split:up,30
+keybind = super+ctrl+arrow_down=resize_split:down,30
+
+keybind = super+shift+arrow_left=previous_tab
+keybind = super+shift+arrow_right=next_tab
+
+keybind = super+alt+h=goto_split:left
+keybind = super+alt+j=goto_split:down
+keybind = super+alt+k=goto_split:up
+keybind = super+alt+l=goto_split:right
+
+keybind = super+shift+s=write_scrollback_file:open
+keybind = super+shift+r=prompt_tab_title

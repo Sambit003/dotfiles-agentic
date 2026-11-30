@@ -1,0 +1,120 @@
+# ==============================================================================
+# Ghostty 1.4+ Shared Power-User Configuration (macOS & Linux)
+# Included by os/macos/ghostty/config.ghostty and os/linux/ghostty/config
+# ==============================================================================
+
+# --- Typography ---------------------------------------------------------------
+font-size = 14
+adjust-cell-height = 10%
+
+# --- Theme & Visual Polish (Catppuccin Mocha) ---------------------------------
+theme = Catppuccin Mocha
+background-opacity = 0.92
+background-blur = 20
+
+window-theme = ghostty
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+window-new-tab-position = current
+
+unfocused-split-opacity = 0.78
+unfocused-split-fill = #11111b
+split-divider-color = #45475a
+
+cursor-style = bar
+cursor-style-blink = true
+cursor-click-to-move = true
+mouse-hide-while-typing = true
+
+# --- Scrollback & Clipboard Safety --------------------------------------------
+confirm-close-surface = true
+scrollback-limit-bytes = 100000000
+scrollback-compression = true
+scrollbar = system
+
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+
+# --- Shell Integration & Multi-Agent Notifications ----------------------------
+shell-integration = detect
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo,path
+
+window-subtitle = working-directory
+bell-features = system,attention,title
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 10s
+progress-style = true
+
+# --- Quick Terminal Geometry --------------------------------------------------
+quick-terminal-position = top
+quick-terminal-screen = mouse
+quick-terminal-size = 45%,80%
+quick-terminal-animation-duration = 0.15
+quick-terminal-autohide = true
+
+# --- Cross-OS AI CLI Multiline Input ------------------------------------------
+# Shift+Enter sends a newline (Claude Code, Codex, OpenCode, Antigravity CLI)
+keybind = shift+enter=text:\n
+
+# --- Tmux-Style Modal Key Table (Prefix: Ctrl+A) ------------------------------
+# Press Ctrl+A once, then a command key. Press Ctrl+A twice for literal Ctrl+A.
+keybind = ctrl+a=activate_key_table_once:tmux
+keybind = tmux/ctrl+a=text:\x01
+
+# Splits
+keybind = tmux/shift+backslash=new_split:right
+keybind = tmux/backslash=new_split:right
+keybind = tmux/minus=new_split:down
+keybind = tmux/h=goto_split:left
+keybind = tmux/j=goto_split:down
+keybind = tmux/k=goto_split:up
+keybind = tmux/l=goto_split:right
+keybind = tmux/z=toggle_split_zoom
+keybind = tmux/equal=equalize_splits
+keybind = tmux/x=close_surface
+
+# Tabs
+keybind = tmux/c=new_tab
+keybind = tmux/n=next_tab
+keybind = tmux/p=previous_tab
+keybind = tmux/tab=last_tab
+keybind = tmux/1=goto_tab:1
+keybind = tmux/2=goto_tab:2
+keybind = tmux/3=goto_tab:3
+keybind = tmux/4=goto_tab:4
+keybind = tmux/5=goto_tab:5
+keybind = tmux/6=goto_tab:6
+keybind = tmux/7=goto_tab:7
+keybind = tmux/8=goto_tab:8
+keybind = tmux/9=last_tab
+keybind = tmux/comma=prompt_tab_title
+
+# Search, Scrollback-to-Editor, Palette, Config Reload
+keybind = tmux/f=start_search
+keybind = tmux/s=write_scrollback_file:open
+keybind = tmux/space=toggle_command_palette
+keybind = tmux/r=reload_config
+
+# Enter persistent Resize Mode (Ctrl+A then Shift+R)
+keybind = tmux/shift+r=activate_key_table:resize
+
+# Exit tmux table cleanly on Esc or any unmapped key
+keybind = tmux/escape=deactivate_key_table
+keybind = tmux/catch_all=deactivate_key_table
+
+# --- Persistent Resize Key Table (h/j/k/l or Arrows, Esc/Enter to exit) -------
+keybind = resize/h=resize_split:left,30
+keybind = resize/j=resize_split:down,30
+keybind = resize/k=resize_split:up,30
+keybind = resize/l=resize_split:right,30
+keybind = resize/arrow_left=resize_split:left,30
+keybind = resize/arrow_down=resize_split:down,30
+keybind = resize/arrow_up=resize_split:up,30
+keybind = resize/arrow_right=resize_split:right,30
+keybind = resize/equal=equalize_splits
+keybind = resize/escape=deactivate_key_table
+keybind = resize/enter=deactivate_key_table
+keybind = resize/catch_all=deactivate_key_table

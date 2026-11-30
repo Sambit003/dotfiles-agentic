@@ -1,0 +1,3 @@
+# Linux-specific Git settings (included via ~/.config/dotfiles/os.gitconfig)
+[credential]
+	helper = cache --timeout=28800

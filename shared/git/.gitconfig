@@ -1,0 +1,54 @@
+# Shared Power-User Git Configuration (Catppuccin Mocha + git-delta)
+# OS-specific credential helper lives in ~/.config/dotfiles/os.gitconfig
+# Personal name/email lives in ~/.gitconfig.local (never committed)
+
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	dark = true
+	side-by-side = true
+	line-numbers = true
+	syntax-theme = Catppuccin Mocha
+	file-style = bold yellow ul
+	hunk-header-style = file line-number syntax
+	hyperlinks = true
+	hyperlinks-file-link-format = "vscode://file/{path}:{line}"
+
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[rerere]
+	enabled = true
+
+[fetch]
+	prune = true
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[init]
+	defaultBranch = main
+
+[branch]
+	sort = -committerdate
+
+[column]
+	ui = auto
+
+[include]
+	path = ~/.config/dotfiles/os.gitconfig
+
+[include]
+	path = ~/.gitconfig.local

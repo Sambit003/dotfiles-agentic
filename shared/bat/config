@@ -1,0 +1,4 @@
+# Catppuccin Mocha syntax highlighting for bat (and git-delta)
+--theme="Catppuccin Mocha"
+--style="numbers,changes,header"
+--italic-text=always
