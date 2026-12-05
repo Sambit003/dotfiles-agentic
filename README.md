@@ -1,6 +1,6 @@
 # dotfiles-agentic
 
-A cross-OS, Catppuccin Mocha **Human + Agent** developer terminal baseline for **macOS**, **Linux**, and **Windows (WSL2)** — featuring **Ghostty 1.4+** (macOS/Linux), **Windows Terminal** (WSL2), **Zsh + Oh My Zsh + Powerlevel10k**, **`fzf-tab`** live previews, **Atuin** local SQLite history, **`<10ms` agent-shell fast path**, parallel **Git Worktree** workflows, and **per-OS styled PDF cheat sheets**.
+A cross-OS, Catppuccin Mocha **Human + Agent** developer terminal baseline for **macOS**, **Linux**, **Windows (WSL2)**, and **Windows Native (PowerShell 7)** — featuring **Ghostty 1.4+** (macOS/Linux), **Wintty** (`libghostty` for Windows) & **Windows Terminal**, **Zsh + Oh My Zsh + Powerlevel10k** / **PowerShell 7 + Oh My Posh**, **`fzf-tab` / `PSFzf`** live previews, **Atuin** local SQLite history, **`<10ms` agent-shell fast path**, parallel **Git Worktree** workflows, and **per-OS styled PDF cheat sheets**.
 
 ---
 
@@ -24,7 +24,8 @@ cd ~/dotfiles
 | :--- | :--- | :--- | :--- | :--- |
 | **macOS** *(Apple Silicon & Intel)* | Ghostty 1.4+ & Apple Terminal.app | [`os/macos/`](./os/macos) | [`cheatsheets/macos.md`](./cheatsheets/macos.md) | [`macOS-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/macOS-Ghostty-Zsh-CheatSheet.pdf) |
 | **Linux** *(Ubuntu/Debian/Fedora/Arch)* | Ghostty 1.4+, Ptyxis & GNOME Terminal | [`os/linux/`](./os/linux) | [`cheatsheets/linux.md`](./cheatsheets/linux.md) | [`Linux-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Linux-Ghostty-Zsh-CheatSheet.pdf) |
-| **Windows (WSL2)** | Windows Terminal | [`os/windows-wsl/`](./os/windows-wsl) | [`cheatsheets/windows-wsl.md`](./cheatsheets/windows-wsl.md) | [`Windows-WSL-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Windows-WSL-Zsh-CheatSheet.pdf) |
+| **Windows (WSL2)** | Windows Terminal & Wintty (`libghostty`) | [`os/windows-wsl/`](./os/windows-wsl) | [`cheatsheets/windows-wsl.md`](./cheatsheets/windows-wsl.md) | [`Windows-WSL-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Windows-WSL-Zsh-CheatSheet.pdf) |
+| **Windows Native** *(PowerShell 7)* | Windows Terminal & Wintty (`libghostty`) | [`os/windows-native/`](./os/windows-native) | [`cheatsheets/windows-native.md`](./cheatsheets/windows-native.md) | [`Windows-Native-PowerShell-CheatSheet.pdf`](./cheatsheets/pdf/Windows-Native-PowerShell-CheatSheet.pdf) |
 
 ---
 

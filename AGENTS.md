@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Cross-OS (`macos`, `linux`, `windows-wsl`, future `windows-native`) Catppuccin Mocha terminal & Zsh dotfiles built for **Human + Agent** workflows.
+Cross-OS (`macos`, `linux`, `windows-wsl`, `windows-native`) Catppuccin Mocha terminal & shell dotfiles built for **Human + Agent** workflows.
 
 ## Hard Invariants
 - Keep OS-agnostic config in `shared/` and all OS/terminal-specific files in `os/<platform>/`.

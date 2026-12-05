@@ -1,0 +1,46 @@
+# ==============================================================================
+# Wintty Windows libghostty Overrides — Native Windows (PowerShell 7)
+# Included AFTER config.common by config.wintty so overrides win cleanly.
+# ==============================================================================
+
+# --- Windows Typography & Default Shell ---------------------------------------
+font-family = JetBrainsMono Nerd Font
+font-size = 11
+command = pwsh.exe -NoLogo
+
+# --- Unbind Wintty Windows Defaults That Collide With PowerShell / PSFzf ------
+# Wintty defaults Ctrl+T to new_tab, which steals PSFzf Ctrl+T file search
+# (Ctrl+Shift+T remains new_tab).
+keybind = ctrl+t=unbind
+# Wintty defaults Alt+Left/Right to goto_split when splits exist, which steals
+# PSReadLine Alt+Right word-by-word autosuggestion accept.
+keybind = alt+arrow_left=unbind
+keybind = alt+arrow_right=unbind
+
+# --- Windows Power-User Keybindings (Parity with Linux Ghostty & WT) ----------
+# Note: Ctrl+A modal Key Table + Shift+R Resize Mode (from config.common) work
+# identically in Wintty!
+# Note: Wintty's WinUI apprt reserves Ctrl+Shift+D (Reopen Closed Tab),
+# Ctrl+Shift+E (Tab Grid Overview), Ctrl+Shift+, (Toggle Vertical Tabs), and
+# Ctrl+Shift+F (In-Pane Search). Use Alt+Shift+= / Alt+Shift+- or Ctrl+A | / -
+# for splits, and Ctrl+A r to reload config.
+keybind = ctrl+shift+p=toggle_command_palette
+keybind = ctrl+shift+s=write_scrollback_file:open
+keybind = ctrl+shift+r=prompt_tab_title
+
+# Splits & Vim navigation (plus Wintty defaults Alt+Shift+= right, Alt+Shift+- down)
+keybind = ctrl+shift+enter=toggle_split_zoom
+keybind = ctrl+alt+h=goto_split:left
+keybind = ctrl+alt+j=goto_split:down
+keybind = ctrl+alt+k=goto_split:up
+keybind = ctrl+alt+l=goto_split:right
+keybind = ctrl+alt+arrow_left=resize_split:left,30
+keybind = ctrl+alt+arrow_right=resize_split:right,30
+keybind = ctrl+alt+arrow_up=resize_split:up,30
+keybind = ctrl+alt+arrow_down=resize_split:down,30
+
+# Prompt jumping & tabs
+keybind = ctrl+shift+up=jump_to_prompt:-1
+keybind = ctrl+shift+down=jump_to_prompt:1
+keybind = ctrl+shift+left=previous_tab
+keybind = ctrl+shift+right=next_tab
