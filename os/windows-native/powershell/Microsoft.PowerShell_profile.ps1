@@ -63,7 +63,20 @@ function script:Invoke-DotfilesCachedInit {
     if ([System.IO.File]::Exists($cacheFile)) { . $cacheFile }
 }
 
-# --- 4. PSReadLine (Catppuccin Mocha + Inline Predictions + Smart History) ----
+# --- 4. PSStyle (Catppuccin Mocha FileInfo & Formatting — fixes ugly blue BG) -
+if ($PSStyle) {
+    $PSStyle.FileInfo.Directory        = "`e[1;38;2;137;180;250m"  # Bold Blue (#89b4fa)
+    $PSStyle.FileInfo.SymbolicLink     = "`e[38;2;137;220;235m"    # Sky (#89dceb)
+    $PSStyle.FileInfo.Executable       = "`e[38;2;166;227;161m"    # Green (#a6e3a1)
+    $PSStyle.Formatting.TableHeader    = "`e[1;38;2;203;166;247m"  # Bold Mauve (#cba6f7)
+    $PSStyle.Formatting.Error          = "`e[38;2;243;139;168m"    # Red (#f38ba8)
+    $PSStyle.Formatting.Warning        = "`e[38;2;249;226;175m"    # Yellow (#f9e2af)
+    $PSStyle.Formatting.Verbose        = "`e[38;2;137;220;235m"    # Sky (#89dceb)
+    $PSStyle.Formatting.Debug          = "`e[38;2;108;112;134m"    # Overlay0 (#6c7086)
+    $PSStyle.Progress.Style            = "`e[38;2;203;166;247m"    # Mauve (#cba6f7)
+}
+
+# --- 5. PSReadLine (Catppuccin Mocha + Inline Predictions + Smart History) ----
 if (Get-Module -Name PSReadLine -ErrorAction SilentlyContinue) {
     Set-PSReadLineOption -EditMode Windows `
         -HistoryNoDuplicates:$true `
