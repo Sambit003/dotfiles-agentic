@@ -43,14 +43,29 @@ cd ~/dotfiles
 3. **Modern CLIs:** `./install.sh` installs distro packages (`apt`/`dnf`/`pacman`) and fills in modern Rust/Go CLIs (`atuin`, `eza`, `zoxide`, `git-delta`, `lazygit`, `tlrc`, `tmux`, `bat`, `fd`, `rg`, `btop`, `direnv`) via Linuxbrew when present.
 4. Make Zsh default if needed: `chsh -s "$(command -v zsh)"`.
 
-#### Windows (WSL2 + Windows Terminal)
+#### Windows (WSL2 + Windows Terminal / Wintty)
 1. Run `./install.sh` **inside WSL2**.
 2. On the **Windows host (PowerShell)**:
    ```powershell
-   winget install DEVCOM.JetBrainsMonoNerdFont
+   winget install --id DEVCOM.JetBrainsMonoNerdFont --exact
+   pwsh -File .\os\windows-wsl\windows-terminal\install-windows-terminal.ps1
+   # Optional: if using Wintty (libghostty for Windows)
+   pwsh -File .\os\windows-wsl\wintty\install-wintty.ps1
    ```
-3. Merge or copy `os/windows-wsl/windows-terminal/settings.json` into:
-   `%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json`
+
+#### Windows Native (PowerShell 7 + Windows Terminal / Wintty)
+1. Clone the repository and run the idempotent PowerShell installer:
+   ```powershell
+   git clone https://github.com/Sambit003/dotfiles-agentic.git ~\dotfiles-agentic
+   cd ~\dotfiles-agentic
+   .\os\windows-native\install.ps1
+   # Configs only (skip winget package installs):
+   .\os\windows-native\install.ps1 -SkipPackages
+   # Optional alternate theme or single terminal:
+   .\os\windows-native\install.ps1 -SkipPackages -Theme tokyo-night -Terminal all
+   ```
+2. Set your personal Git identity in `~/.gitconfig.local` and restart Windows Terminal / Wintty (or run `reload`).
+3. **Wintty installation note:** Prebuilt signed installers are available to GitHub Sponsors at [wintty.io/download](https://wintty.io/download/), or Wintty can be built free (MIT) from [deblasis/wintty](https://github.com/deblasis/wintty) using Zig 0.17+, `just`, `.NET 10 SDK`, and `dxc`.
 
 ---
 
@@ -100,3 +115,4 @@ Expected results:
 * **macOS:** [`cheatsheets/macos.md`](./cheatsheets/macos.md) · [`cheatsheets/pdf/macOS-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/macOS-Ghostty-Zsh-CheatSheet.pdf)
 * **Linux:** [`cheatsheets/linux.md`](./cheatsheets/linux.md) · [`cheatsheets/pdf/Linux-Ghostty-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Linux-Ghostty-Zsh-CheatSheet.pdf)
 * **Windows (WSL2):** [`cheatsheets/windows-wsl.md`](./cheatsheets/windows-wsl.md) · [`cheatsheets/pdf/Windows-WSL-Zsh-CheatSheet.pdf`](./cheatsheets/pdf/Windows-WSL-Zsh-CheatSheet.pdf)
+* **Windows Native (PowerShell 7):** [`cheatsheets/windows-native.md`](./cheatsheets/windows-native.md) · [`cheatsheets/pdf/Windows-Native-PowerShell-CheatSheet.pdf`](./cheatsheets/pdf/Windows-Native-PowerShell-CheatSheet.pdf)
