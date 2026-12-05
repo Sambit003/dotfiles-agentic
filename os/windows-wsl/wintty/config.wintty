@@ -1,0 +1,19 @@
+# ==============================================================================
+# Wintty (libghostty for Windows) Entrypoint — Windows WSL2 Track
+# Installed to %APPDATA%\wintty\config.wintty
+#
+# Note: libghostty evaluates `config-file` includes AFTER the declaring file in
+# order, so `config.windows` is included second to cleanly override `font-size`
+# and Windows keybindings on top of `shared/ghostty/config.common`.
+# ==============================================================================
+config-file = config.common
+config-file = config.windows
+
+# --- Wintty Windows-Only UI Keys (read directly by Wintty's WinUI 3 shell) ----
+background-style = frosted
+accent-color = #cba6f7
+command-palette-background = acrylic
+command-palette-group-commands = true
+
+# Global Quick Terminal hotkey (coexists cleanly with Windows Terminal's Win+`)
+quick-terminal-key = ctrl+backquote

@@ -193,8 +193,23 @@ _dotfiles_cached_eval() {
   source "$cache"
 }
 
-# Load fzf keybindings (Ctrl+T files, Alt+C dirs) & completion
-_dotfiles_cached_eval fzf fzf fzf --zsh
+# Load fzf keybindings (Ctrl+T files, Alt+C dirs) & completion.
+# Supports fzf >= 0.48 (`fzf --zsh`) and falls back cleanly on Ubuntu 22.04/24.04 apt fzf (<0.48).
+if (( $+commands[fzf] )); then
+  _fzf_cache="${XDG_CACHE_HOME}/dotfiles/fzf.zsh"
+  if [[ ! -s "$_fzf_cache" || "${commands[fzf]}" -nt "$_fzf_cache" ]]; then
+    mkdir -p "${_fzf_cache:h}"
+    if fzf --zsh >| "$_fzf_cache" 2>/dev/null && [[ -s "$_fzf_cache" ]]; then
+      :
+    else
+      : >| "$_fzf_cache"
+      [[ -r /usr/share/doc/fzf/examples/key-bindings.zsh ]] && cat /usr/share/doc/fzf/examples/key-bindings.zsh >> "$_fzf_cache"
+      [[ -r /usr/share/doc/fzf/examples/completion.zsh ]] && cat /usr/share/doc/fzf/examples/completion.zsh >> "$_fzf_cache"
+    fi
+  fi
+  [[ -s "$_fzf_cache" ]] && source "$_fzf_cache"
+  unset _fzf_cache
+fi
 
 # Atuin (SQLite fuzzy history on Ctrl+R; keeps Up/Down as inline prefix search)
 _dotfiles_cached_eval atuin atuin atuin init zsh --disable-up-arrow

@@ -3,7 +3,18 @@
 # Symlinked to ~/.config/dotfiles/os.zsh
 # ==============================================================================
 
-[[ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+# Linuxbrew if installed (static zero-fork env — avoids ~50-150ms fork on every
+# shell AND avoids older `brew shellenv` crashing on unquoted Windows PATH dirs
+# like `/mnt/c/Program Files (x86)/...` inside WSL2).
+if [[ -x "/home/linuxbrew/.linuxbrew/bin/brew" ]]; then
+  export HOMEBREW_PREFIX="/home/linuxbrew/.linuxbrew"
+  export HOMEBREW_CELLAR="/home/linuxbrew/.linuxbrew/Cellar"
+  export HOMEBREW_REPOSITORY="/home/linuxbrew/.linuxbrew/Homebrew"
+  [[ -d "/home/linuxbrew/.linuxbrew/share/zsh/site-functions" ]] && \
+    fpath=("/home/linuxbrew/.linuxbrew/share/zsh/site-functions" $fpath)
+  path=("/home/linuxbrew/.linuxbrew/bin" "/home/linuxbrew/.linuxbrew/sbin" $path)
+  export INFOPATH="/home/linuxbrew/.linuxbrew/share/info:${INFOPATH:-}"
+fi
 
 export PNPM_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/pnpm"
 
