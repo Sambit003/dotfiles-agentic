@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Windows (WSL2) Dotfiles Installer
+# Windows (WSL2) Dotfiles Installer (Ubuntu/Debian WSL2 + Windows Terminal + Wintty)
 # Usage: ./os/windows-wsl/install.sh [--skip-packages]
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -35,10 +35,16 @@ if [[ "$SKIP_PACKAGES" == "false" ]]; then
     sudo apt-get update
     sudo apt-get install -y zsh git curl fzf ripgrep fd-find bat btop jq tmux direnv wslu
   fi
-  if command -v brew >/dev/null 2>&1; then
-    brew install atuin eza git-delta gh lazygit tlrc zoxide
+
+  # Fill in modern Rust/Go CLIs via Linuxbrew when available (including modern fzf >= 0.48)
+  BREW_BIN="$(command -v brew 2>/dev/null || true)"
+  [[ -z "$BREW_BIN" && -x "/home/linuxbrew/.linuxbrew/bin/brew" ]] && BREW_BIN="/home/linuxbrew/.linuxbrew/bin/brew"
+  if [[ -n "$BREW_BIN" ]]; then
+    echo "==> Installing modern CLIs via Linuxbrew..."
+    HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 "$BREW_BIN" install \
+      atuin eza fzf git-delta gh lazygit tlrc zoxide || true
   else
-    echo "==> Tip: Install Linuxbrew in WSL2 for latest atuin/eza/delta/lazygit/gh/zoxide: https://brew.sh"
+    echo "==> Tip: Install Linuxbrew in WSL2 for latest atuin/eza/fzf/delta/lazygit/gh/zoxide: https://brew.sh"
   fi
 fi
 
@@ -53,6 +59,7 @@ ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 [[ -d "$ZSH_CUSTOM/plugins/zsh-completions" ]] || git clone --depth=1 https://github.com/zsh-users/zsh-completions "$ZSH_CUSTOM/plugins/zsh-completions"
 
 echo "==> Linking shared & WSL2-specific configs..."
+link_file "$REPO_DIR/os/windows-wsl/zsh/.zshenv"        "$HOME/.zshenv"
 link_file "$REPO_DIR/os/windows-wsl/zsh/os.zsh"         "$HOME/.config/dotfiles/os.zsh"
 link_file "$REPO_DIR/shared/zsh/.zshrc"                 "$HOME/.zshrc"
 link_file "$REPO_DIR/shared/zsh/dev-poweruser.zsh"      "$ZSH_CUSTOM/dev-poweruser.zsh"
@@ -69,8 +76,20 @@ link_file "$REPO_DIR/shared/lazygit/config.yml"         "$HOME/.config/lazygit/c
 link_file "$REPO_DIR/shared/tmux/tmux.common.conf"      "$HOME/.config/tmux/tmux.common.conf"
 link_file "$REPO_DIR/os/windows-wsl/tmux/tmux.conf"     "$HOME/.config/tmux/tmux.conf"
 
+export PATH="/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:$PATH"
+command -v atuin >/dev/null 2>&1 && atuin import zsh >/dev/null 2>&1 || true
+command -v tldr  >/dev/null 2>&1 && tldr --update >/dev/null 2>&1 || true
+
+WIN_REPO_DIR=""
+if command -v wslpath >/dev/null 2>&1; then
+  WIN_REPO_DIR="$(wslpath -w "$REPO_DIR" 2>/dev/null || true)"
+fi
+
 echo ""
-echo "==> Windows Terminal config ready at:"
-echo "    $REPO_DIR/os/windows-wsl/windows-terminal/settings.json"
-echo "    Merge or copy into: %LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\settings.json"
-echo "    Install JetBrainsMono Nerd Font on Windows: winget install DEVCOM.JetBrainsMonoNerdFont"
+echo "==> WSL2 install complete! Next steps on the Windows host (PowerShell):"
+echo "    1. Install JetBrainsMono Nerd Font:"
+echo "       winget install --id DEVCOM.JetBrainsMonoNerdFont --exact"
+echo "    2. Merge Catppuccin Mocha + keybindings into Windows Terminal:"
+echo "       pwsh -File \"${WIN_REPO_DIR:-<repo>}\\os\\windows-wsl\\windows-terminal\\install-windows-terminal.ps1\""
+echo "    3. Install Wintty (libghostty for Windows) config (if using Wintty):"
+echo "       pwsh -File \"${WIN_REPO_DIR:-<repo>}\\os\\windows-wsl\\wintty\\install-wintty.ps1\""

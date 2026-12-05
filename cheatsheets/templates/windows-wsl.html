@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Windows (WSL2) · Terminal + Zsh Cheat Sheet</title>
+  <title>Windows (WSL2) · Windows Terminal &amp; Wintty + Zsh Cheat Sheet</title>
   <style>
     @page {
       size: Letter portrait;
@@ -47,15 +47,15 @@
     body {
       background: var(--base);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
-      font-size: 9.2pt;
-      line-height: 1.4;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      font-size: 9pt;
+      line-height: 1.38;
     }
 
     .page {
       width: 8.5in;
       height: 11in;
-      padding: 0.36in 0.46in 0.36in;
+      padding: 0.34in 0.44in 0.32in;
       background: var(--base);
       position: relative;
       display: flex;
@@ -68,18 +68,17 @@
       page-break-after: auto;
     }
 
-    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 11px;
       border-bottom: 1.5px solid var(--surface1);
     }
 
     .title-block h1 {
-      font-size: 18pt;
+      font-size: 17.5pt;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -91,25 +90,25 @@
     }
 
     .subtitle {
-      margin-top: 4px;
-      font-size: 8.4pt;
+      margin-top: 3px;
+      font-size: 8.2pt;
       color: var(--subtext0);
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace;
     }
 
     .stack-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
       justify-content: flex-end;
-      max-width: 260px;
+      max-width: 270px;
     }
 
     .pill {
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
-      font-size: 7pt;
+      font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace;
+      font-size: 6.8pt;
       font-weight: 600;
-      padding: 2.5px 7px;
+      padding: 2px 6.5px;
       border-radius: 999px;
       background: var(--surface0);
       border: 1px solid var(--surface1);
@@ -121,14 +120,13 @@
     .pill.peach { color: var(--peach); }
     .pill.sky   { color: var(--sky); }
 
-    /* Section title */
     .section-title {
-      font-size: 9.5pt;
+      font-size: 9pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--blue);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       display: flex;
       align-items: center;
       gap: 7px;
@@ -138,22 +136,21 @@
       content: "";
       display: inline-block;
       width: 4px;
-      height: 12px;
+      height: 11px;
       border-radius: 2px;
       background: var(--mauve);
     }
 
-    /* Master Quick Reference Table */
     table.quick-ref {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
       background: var(--mantle);
       border: 1px solid var(--surface1);
-      border-radius: 10px;
+      border-radius: 9px;
       overflow: hidden;
-      font-size: 7.75pt;
-      line-height: 1.28;
+      font-size: 7.45pt;
+      line-height: 1.24;
     }
 
     table.quick-ref thead th {
@@ -162,47 +159,31 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      font-size: 7pt;
+      font-size: 6.8pt;
       text-align: left;
-      padding: 6.5px 9px;
+      padding: 5.5px 8px;
       border-bottom: 1px solid var(--surface1);
     }
 
     table.quick-ref tbody td {
-      padding: 3.7px 9px;
+      padding: 3.1px 8px;
       border-bottom: 1px solid rgba(69, 71, 90, 0.45);
       vertical-align: middle;
     }
 
-    table.quick-ref tbody tr:last-child td {
-      border-bottom: none;
-    }
+    table.quick-ref tbody tr:last-child td { border-bottom: none; }
+    table.quick-ref tbody tr:nth-child(even) { background: rgba(49, 50, 68, 0.22); }
 
-    table.quick-ref tbody tr:nth-child(even) {
-      background: rgba(49, 50, 68, 0.22);
-    }
+    .col-area { width: 14%; white-space: nowrap; }
+    .col-keys { width: 41%; }
+    .col-desc { width: 45%; color: var(--subtext1); }
 
-    .col-area {
-      width: 14%;
-      white-space: nowrap;
-    }
-
-    .col-keys {
-      width: 40%;
-    }
-
-    .col-desc {
-      width: 46%;
-      color: var(--subtext1);
-    }
-
-    /* Area badges */
     .area-badge {
       display: inline-block;
-      font-size: 6.9pt;
+      font-size: 6.6pt;
       font-weight: 700;
       letter-spacing: 0.02em;
-      padding: 2px 6px;
+      padding: 1.5px 5.5px;
       border-radius: 5px;
       border: 1px solid transparent;
       white-space: nowrap;
@@ -219,41 +200,35 @@
     .area-ops        { background: rgba(249, 226, 175, 0.14); color: var(--yellow); border-color: rgba(249, 226, 175, 0.3); }
     .area-maint      { background: rgba(180, 190, 254, 0.14); color: var(--lavender); border-color: rgba(180, 190, 254, 0.3); }
 
-    /* Keycaps & Code */
     kbd {
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
-      font-size: 7.4pt;
+      font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace;
+      font-size: 7.1pt;
       font-weight: 600;
       color: var(--text);
       background: var(--surface0);
       border: 1px solid var(--surface2);
       border-bottom-width: 2px;
       border-radius: 4px;
-      padding: 1px 4.5px;
+      padding: 0.5px 4px;
       white-space: nowrap;
     }
 
     code {
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
-      font-size: 7.5pt;
+      font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace;
+      font-size: 7.2pt;
       color: var(--teal);
       background: rgba(49, 50, 68, 0.75);
-      padding: 1px 4px;
+      padding: 0.5px 3.5px;
       border-radius: 4px;
       white-space: nowrap;
     }
 
-    .sep {
-      color: var(--overlay0);
-      margin: 0 3px;
-      font-weight: 600;
-    }
+    .sep { color: var(--overlay0); margin: 0 2.5px; font-weight: 600; }
 
-    /* Page 2 Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 13px;
+      gap: 11px;
       flex: 1;
       align-content: start;
     }
@@ -261,27 +236,25 @@
     .card {
       background: var(--mantle);
       border: 1px solid var(--surface1);
-      border-radius: 10px;
-      padding: 11px 13px;
+      border-radius: 9px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .card.full-width {
-      grid-column: 1 / -1;
-    }
+    .card.full-width { grid-column: 1 / -1; }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 6px;
+      padding-bottom: 5px;
       border-bottom: 1px solid var(--surface0);
     }
 
     .card-title {
-      font-size: 9pt;
+      font-size: 8.7pt;
       font-weight: 700;
       color: var(--text);
       display: flex;
@@ -289,68 +262,43 @@
       gap: 6px;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot.mauve { background: var(--mauve); }
-    .dot.pink  { background: var(--pink); }
-    .dot.blue  { background: var(--blue); }
-    .dot.green { background: var(--green); }
-    .dot.peach { background: var(--peach); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.mauve  { background: var(--mauve); }
+    .dot.pink   { background: var(--pink); }
+    .dot.blue   { background: var(--blue); }
+    .dot.green  { background: var(--green); }
+    .dot.peach  { background: var(--peach); }
     .dot.yellow { background: var(--yellow); }
 
     .card-tag {
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
-      font-size: 6.8pt;
+      font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace;
+      font-size: 6.6pt;
       color: var(--overlay1);
       background: var(--crust);
-      padding: 1.5px 6px;
+      padding: 1.5px 5.5px;
       border-radius: 4px;
       border: 1px solid var(--surface0);
     }
 
-    .kv-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4.5px;
-      font-size: 8pt;
-    }
-
-    .kv-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .kv-key {
-      flex-shrink: 0;
-    }
-
-    .kv-val {
-      color: var(--subtext1);
-      text-align: right;
-      font-size: 7.8pt;
-    }
+    .kv-list { display: flex; flex-direction: column; gap: 4px; font-size: 7.7pt; }
+    .kv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 7px; }
+    .kv-key { flex-shrink: 0; }
+    .kv-val { color: var(--subtext1); text-align: right; font-size: 7.5pt; }
 
     .subhead {
-      font-size: 7.1pt;
+      font-size: 6.9pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--mauve);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .paths-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 5px 14px;
-      font-size: 7.6pt;
+      gap: 4.5px 12px;
+      font-size: 7.3pt;
     }
 
     .path-item {
@@ -358,58 +306,42 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      padding: 3px 6px;
+      padding: 2.5px 6px;
       background: var(--crust);
       border-radius: 5px;
       border: 1px solid var(--surface0);
     }
 
-    .path-item.span-2 {
-      grid-column: 1 / -1;
-    }
+    .path-item.span-2 { grid-column: 1 / -1; }
+    .path-label { color: var(--subtext0); font-weight: 600; font-size: 7pt; white-space: nowrap; }
+    .path-val { font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace; font-size: 6.6pt; color: var(--lavender); }
 
-    .path-label {
-      color: var(--subtext0);
-      font-weight: 600;
-      font-size: 7.2pt;
-      white-space: nowrap;
-    }
-
-    .path-val {
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
-      font-size: 6.8pt;
-      color: var(--lavender);
-    }
-
-    /* Footer */
     .footer {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid var(--surface0);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 7.2pt;
+      font-size: 7pt;
       color: var(--overlay1);
-      font-family: "JetBrainsMono Nerd Font Mono", "SF Mono", Menlo, monospace;
+      font-family: "JetBrainsMono Nerd Font Mono", Consolas, monospace;
     }
 
     .tip-strip {
-      margin-top: 11px;
-      padding: 8px 11px;
+      margin-top: 9px;
+      padding: 7px 10px;
       border-radius: 8px;
       background: rgba(137, 180, 250, 0.08);
       border: 1px solid rgba(137, 180, 250, 0.25);
-      font-size: 7.8pt;
+      font-size: 7.4pt;
       color: var(--subtext1);
       display: flex;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .tip-strip strong {
-      color: var(--blue);
-    }
+    .tip-strip strong { color: var(--blue); }
   </style>
 </head>
 <body>
@@ -419,15 +351,15 @@
     <div class="header">
       <div class="title-block">
         <h1>Windows WSL2 <span>+</span> Zsh Cheat Sheet</h1>
-        <div class="subtitle">Windows 11 + WSL2 &middot; Catppuccin Mocha &middot; JetBrainsMono NF</div>
+        <div class="subtitle">Windows Terminal &amp; Wintty (libghostty) &middot; Catppuccin Mocha &middot; JetBrainsMono NF</div>
       </div>
       <div class="stack-pills">
         <span class="pill mauve">Win Terminal</span>
+        <span class="pill mauve">Wintty</span>
         <span class="pill">fzf-tab</span>
         <span class="pill peach">Atuin</span>
         <span class="pill green">zoxide</span>
         <span class="pill sky">bat &middot; eza &middot; fd &middot; rg</span>
-        <span class="pill mauve">delta &middot; lazygit</span>
       </div>
     </div>
 
@@ -444,48 +376,53 @@
       <tbody>
         <tr>
           <td><span class="area-badge area-ghostty">Win Term</span></td>
-          <td><kbd>Win</kbd>+<kbd>`</kbd></td>
-          <td>Global Quake Mode drop-down terminal (from any Windows app)</td>
-        </tr>
-        <tr>
-          <td><span class="area-badge area-ghostty">Win Term</span></td>
-          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
-          <td>Command Palette / open Windows Terminal settings.json</td>
+          <td><kbd>Win</kbd>+<kbd>`</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>,</kbd></td>
+          <td>Global Quake drop-down / Command Palette / open <code>settings.json</code></td>
         </tr>
         <tr>
           <td><span class="area-badge area-ghostty">Win Term</span></td>
           <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></td>
-          <td>Split right / split down / zoom or unzoom active split</td>
+          <td>Split right / split down / zoom or unzoom active pane</td>
         </tr>
         <tr>
           <td><span class="area-badge area-ghostty">Win Term</span></td>
-          <td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H/J/K/L</kbd></td>
-          <td>Navigate splits (Vim keys)</td>
+          <td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H/J/K/L</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Arrows</kbd></td>
+          <td>Vim pane navigation / resize active pane</td>
         </tr>
         <tr>
           <td><span class="area-badge area-ghostty">Win Term</span></td>
-          <td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Arrows</kbd></td>
-          <td>Resize active split (30px step)</td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Left/Right</kbd><span class="sep">/</span><kbd>F</kbd><span class="sep">/</span><kbd>R</kbd></td>
+          <td>Switch tabs / search scrollback / rename active tab</td>
         </tr>
         <tr>
-          <td><span class="area-badge area-ghostty">Win Term</span></td>
-          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td>
-          <td>Search Windows Terminal scrollback buffer</td>
+          <td><span class="area-badge area-modal">Wintty</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>`</kbd><span class="sep">/</span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>=</kbd> <kbd>-</kbd></td>
+          <td>Global Quick Terminal / split right &amp; split down (coexists with WT)</td>
         </tr>
         <tr>
-          <td><span class="area-badge area-ghostty">Win Term</span></td>
-          <td><code>open &lt;path&gt;</code><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td>
-          <td>Open WSL folder in Windows Explorer / close active pane</td>
+          <td><span class="area-badge area-modal">Wintty</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>|</kbd> <kbd>-</kbd> <kbd>h/j/k/l</kbd> <kbd>z</kbd> <kbd>x</kbd> <kbd>r</kbd></td>
+          <td>Ghostty modal Key Table (splits, Vim nav, zoom, close, reload config)</td>
         </tr>
         <tr>
-          <td><span class="area-badge area-ghostty">Win Term</span></td>
+          <td><span class="area-badge area-modal">Wintty</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Shift</kbd>+<kbd>R</kbd> &rarr; <kbd>h/j/k/l</kbd></td>
+          <td>Persistent Resize Mode (<kbd>=</kbd> equalize, <kbd>Esc</kbd>/<kbd>Enter</kbd> exit)</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-modal">Wintty</span></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>,</kbd><span class="sep">/</span><kbd>E</kbd><span class="sep">/</span><kbd>?</kbd></td>
+          <td>Toggle Vertical Tabs / Tab Grid Overview / shortcuts cheat sheet</td>
+        </tr>
+        <tr>
+          <td><span class="area-badge area-ghostty">Both Terms</span></td>
           <td><kbd>Shift</kbd>+<kbd>Enter</kbd><span class="sep">/</span><kbd>Ctrl</kbd>+<kbd>V</kbd> (AI TUIs)</td>
           <td>Insert newline / paste clipboard <strong>image</strong> in agy, claude, codex</td>
         </tr>
         <tr>
           <td><span class="area-badge area-modal">tmux</span></td>
           <td><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>|</kbd> <kbd>-</kbd> <kbd>h/j/k/l</kbd> <kbd>d</kbd></td>
-          <td>tmux splits, Vim pane nav, detach (persists across WT restarts)</td>
+          <td>Persistent splits &amp; detach (survives terminal restarts; no Ctrl+A clash)</td>
         </tr>
         <tr>
           <td><span class="area-badge area-modal">tmux</span></td>
@@ -495,17 +432,12 @@
         <tr>
           <td><span class="area-badge area-completion">Completion</span></td>
           <td><kbd>Tab</kbd><span class="sep">/</span><kbd>&lt;</kbd> <kbd>&gt;</kbd></td>
-          <td><code>fzf-tab</code> fuzzy menu with live file, dir, Git diff &amp; process previews</td>
+          <td><code>fzf-tab</code> fuzzy menu with live <code>eza</code>, <code>bat</code>, <code>delta</code> &amp; <code>ps</code> previews</td>
         </tr>
         <tr>
           <td><span class="area-badge area-history">History</span></td>
-          <td><kbd>Ctrl</kbd>+<kbd>R</kbd><span class="sep">/</span><kbd>Up</kbd> <kbd>Down</kbd></td>
-          <td>Atuin fuzzy SQLite history (tap again to filter scope) / prefix search</td>
-        </tr>
-        <tr>
-          <td><span class="area-badge area-history">History</span></td>
-          <td>Leading <code>&lt;space&gt;cmd</code></td>
-          <td>Exclude sensitive commands/tokens from Zsh &amp; Atuin history</td>
+          <td><kbd>Ctrl</kbd>+<kbd>R</kbd><span class="sep">/</span><kbd>Up</kbd> <kbd>Down</kbd><span class="sep">/</span><code>&lt;space&gt;cmd</code></td>
+          <td>Atuin SQLite history / prefix search / exclude secrets from history</td>
         </tr>
         <tr>
           <td><span class="area-badge area-suggest">Suggestions</span></td>
@@ -525,7 +457,7 @@
         <tr>
           <td><span class="area-badge area-search">Search &amp; Edit</span></td>
           <td><kbd>Ctrl</kbd>+<kbd>T</kbd><span class="sep">/</span><code>ff</code><span class="sep">/</span><code>frg &lt;q&gt;</code></td>
-          <td><code>fzf</code> file insert / fuzzy open file / live <code>rg</code> &rarr; open at exact line</td>
+          <td><code>fzf</code> file insert / fuzzy open file / live <code>rg</code> &rarr; editor at line</td>
         </tr>
         <tr>
           <td><span class="area-badge area-search">Search &amp; Edit</span></td>
@@ -534,18 +466,13 @@
         </tr>
         <tr>
           <td><span class="area-badge area-git">Git</span></td>
-          <td><code>fbr</code><span class="sep">/</span><code>flog</code><span class="sep">/</span><code>lg</code></td>
-          <td>Fuzzy branch checkout / fuzzy commit diff browser / <code>lazygit</code> TUI</td>
-        </tr>
-        <tr>
-          <td><span class="area-badge area-git">Git</span></td>
-          <td><code>gs</code><span class="sep">/</span><code>gd</code> <code>gds</code><span class="sep">/</span><code>gl</code> <code>gla</code></td>
-          <td>Short status / <code>delta</code> side-by-side diffs / compact graph logs</td>
+          <td><code>fbr</code><span class="sep">/</span><code>flog</code><span class="sep">/</span><code>lg</code><span class="sep">/</span><code>gs</code> <code>gd</code></td>
+          <td>Fuzzy checkout / commit diff browser / <code>lazygit</code> / status / <code>delta</code></td>
         </tr>
         <tr>
           <td><span class="area-badge area-ops">Ops &amp; Files</span></td>
-          <td><code>ls</code> <code>ll</code> <code>la</code> <code>lt</code> <code>lta</code></td>
-          <td><code>eza</code> listings with Nerd Font icons, Git status &amp; directory trees</td>
+          <td><code>ls</code> <code>ll</code> <code>la</code> <code>lt</code> <code>lta</code><span class="sep">/</span><code>open .</code></td>
+          <td><code>eza</code> iconized listings (pipe-safe) / open WSL folder in Explorer</td>
         </tr>
         <tr>
           <td><span class="area-badge area-ops">Ops &amp; Files</span></td>
@@ -560,18 +487,18 @@
         <tr>
           <td><span class="area-badge area-maint">Maintenance</span></td>
           <td><code>reload</code><span class="sep">/</span><code>zshbench</code><span class="sep">/</span><code>p10k configure</code></td>
-          <td>Restart Zsh cleanly / benchmark startup (5 runs) / customize prompt</td>
+          <td>Restart Zsh cleanly / 5-run benchmark / customize prompt</td>
         </tr>
       </tbody>
     </table>
 
     <div class="tip-strip">
-      <div><strong>Auto-Notifications:</strong> Commands &gt;10s finishing in unfocused tabs/splits send a desktop notification.</div>
-      <div><strong>SSH Auto-Fix:</strong> Windows Terminal + clip.exe bridge clipboard seamlessly between WSL2 and Windows apps.</div>
+      <div><strong>Wintty Alerts:</strong> Commands &gt;10s finishing in unfocused tabs send Windows toast alerts; WT flashes taskbar on bell.</div>
+      <div><strong>Clipboard &amp; Image Paste:</strong> Copy text with <kbd>Ctrl+Shift+C/V</kbd>; <kbd>Ctrl+V</kbd> stays free for AI TUI image paste!</div>
     </div>
 
     <div class="footer">
-      <span>Windows Terminal + WSL2 &middot; Zsh &middot; Oh My Zsh + Powerlevel10k</span>
+      <span>Windows Terminal &amp; Wintty + WSL2 &middot; Zsh &middot; Oh My Zsh + Powerlevel10k</span>
       <span>Page 1 / 3</span>
     </div>
   </div>
@@ -580,66 +507,64 @@
   <div class="page">
     <div class="header">
       <div class="title-block">
-        <h1>Deep-Dive <span>Workflows</span> &amp; Key Tables</h1>
-        <div class="subtitle">Windows Terminal &amp; tmux &middot; Live fzf-tab Previews &middot; Config Map</div>
+        <h1>Deep-Dive <span>Terminals</span> &amp; Key Tables</h1>
+        <div class="subtitle">Wintty Ctrl+A Key Table &middot; Windows Terminal Controls &middot; Live Previews &amp; Config Map</div>
       </div>
       <div class="stack-pills">
-        <span class="pill mauve">Prefix: Ctrl+B</span>
-        <span class="pill peach">WSL2 + Win11</span>
+        <span class="pill mauve">Wintty: Ctrl+A</span>
+        <span class="pill peach">tmux: Ctrl+B</span>
         <span class="pill green">clip.exe / GCM</span>
       </div>
     </div>
 
     <div class="grid-2">
-      <!-- Card 1: Tmux-Style Modal Key Table -->
+      <!-- Card 1: Wintty Modal Key Table -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title"><span class="dot pink"></span>tmux Multiplexer Controls</div>
-          <span class="card-tag">Prefix: Ctrl+B</span>
+          <div class="card-title"><span class="dot pink"></span>Wintty Modal Key Table</div>
+          <span class="card-tag">Prefix: Ctrl+A</span>
         </div>
         <div class="kv-list">
-          <div class="subhead">Splits &amp; Panes</div>
-          <div class="kv-row"><span class="kv-key"><kbd>|</kbd> or <kbd>\</kbd></span><span class="kv-val">Split right</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>-</kbd></span><span class="kv-val">Split down</span></div>
+          <div class="subhead">Splits &amp; Panes (after Ctrl+A)</div>
+          <div class="kv-row"><span class="kv-key"><kbd>|</kbd> or <kbd>\</kbd> / <kbd>-</kbd></span><span class="kv-val">Split right / split down</span></div>
           <div class="kv-row"><span class="kv-key"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></span><span class="kv-val">Focus left / down / up / right split</span></div>
           <div class="kv-row"><span class="kv-key"><kbd>z</kbd> / <kbd>=</kbd> / <kbd>x</kbd></span><span class="kv-val">Zoom split / equalize / close pane</span></div>
           <div class="kv-row"><span class="kv-key"><kbd>Shift</kbd>+<kbd>R</kbd></span><span class="kv-val">Enter persistent <strong>Resize Mode</strong></span></div>
 
-          <div class="subhead">Tabs &amp; Utilities</div>
-          <div class="kv-row"><span class="kv-key"><kbd>c</kbd> / <kbd>n</kbd> / <kbd>p</kbd></span><span class="kv-val">New tab / next tab / previous tab</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>1</kbd>&ndash;<kbd>8</kbd> / <kbd>9</kbd> / <kbd>Tab</kbd></span><span class="kv-val">Jump to tab 1&ndash;8 / last tab</span></div>
+          <div class="subhead">Tabs &amp; Utilities (after Ctrl+A)</div>
+          <div class="kv-row"><span class="kv-key"><kbd>c</kbd> / <kbd>n</kbd> / <kbd>p</kbd> / <kbd>Tab</kbd></span><span class="kv-val">New / next / prev / last tab</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>1</kbd>&ndash;<kbd>8</kbd> / <kbd>9</kbd></span><span class="kv-val">Jump to tab 1&ndash;8 / last tab</span></div>
           <div class="kv-row"><span class="kv-key"><kbd>,</kbd> / <kbd>f</kbd> / <kbd>s</kbd></span><span class="kv-val">Rename tab / search / scrollback &rarr; editor</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Space</kbd> / <kbd>r</kbd></span><span class="kv-val">Command Palette / reload config</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>d</kbd></span><span class="kv-val">Detach session (agents keep running)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Space</kbd> / <kbd>r</kbd></span><span class="kv-val">Command Palette / reload <code>config.wintty</code></span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>A</kbd> twice</span><span class="kv-val">Send literal <code>Ctrl+A</code> (start of line)</span></div>
 
-          <div class="subhead">Inside Resize Mode (after Ctrl+A &rarr; Shift+R)</div>
-          <div class="kv-row"><span class="kv-key"><kbd>h/j/k/l</kbd> or <kbd>Arrows</kbd></span><span class="kv-val">Resize pane by 5 cells (<kbd>H/J/K/L</kbd>)</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>=</kbd> / <kbd>Esc</kbd> / <kbd>Enter</kbd></span><span class="kv-val">Equalize / exit Resize Mode</span></div>
+          <div class="subhead">Inside Resize Mode (Ctrl+A &rarr; Shift+R)</div>
+          <div class="kv-row"><span class="kv-key"><kbd>h/j/k/l</kbd> or <kbd>Arrows</kbd></span><span class="kv-val">Resize pane repeatedly (30px step)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>=</kbd> / <kbd>Esc</kbd> / <kbd>Enter</kbd></span><span class="kv-val">Equalize splits / exit Resize Mode</span></div>
         </div>
       </div>
 
-      <!-- Card 2: Ghostty Direct macOS Shortcuts -->
+      <!-- Card 2: Windows Terminal vs Wintty Direct Shortcuts -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title"><span class="dot mauve"></span>Windows Terminal Controls</div>
-          <span class="card-tag">Win + Ctrl+Shift</span>
+          <div class="card-title"><span class="dot mauve"></span>Windows Terminal &amp; Wintty Direct</div>
+          <span class="card-tag">Direct Chords</span>
         </div>
         <div class="kv-list">
-          <div class="subhead">Quick Terminal &amp; Windows</div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span><span class="kv-val">Windows Terminal Command Palette</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></span><span class="kv-val">New tab / close surface (confirms)</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Left/Right</kbd></span><span class="kv-val">Switch previous / next tab</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Alt</kbd>+<kbd>1</kbd>&ndash;<kbd>9</kbd></span><span class="kv-val">Jump directly to tab 1&ndash;8 / last</span></div>
+          <div class="subhead">Quick Drop-Down &amp; Tabs</div>
+          <div class="kv-row"><span class="kv-key"><kbd>Win</kbd>+<kbd>`</kbd> / <kbd>Ctrl</kbd>+<kbd>`</kbd></span><span class="kv-val">WT Quake Mode / Wintty Quick Terminal</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span><span class="kv-val">Command Palette (both terminals)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> / <kbd>W</kbd></span><span class="kv-val">New tab / close pane or tab</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Left/Right</kbd></span><span class="kv-val">Switch previous / next tab (both)</span></div>
 
-          <div class="subhead">Splits, Scrollback &amp; Search</div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span><span class="kv-val">Split right / split down</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H/J/K/L</kbd></span><span class="kv-val">Vim split navigation</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="kv-val">Toggle split zoom</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> / <kbd>Enter</kbd></span><span class="kv-val">Search scrollback / next match</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></span><span class="kv-val">Rename active Windows Terminal tab</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Up</kbd> / <kbd>Down</kbd></span><span class="kv-val">Global Quake Mode drop-down (<kbd>Win</kbd>+<kbd>`</kbd>)</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>L</kbd> / <kbd>Ctrl</kbd>+<kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd></span><span class="kv-val">Clear screen / font zoom &amp; reset</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>,</kbd></span><span class="kv-val">Open Windows Terminal settings.json</span></div>
+          <div class="subhead">Splits, Search &amp; Wintty Extras</div>
+          <div class="kv-row"><span class="kv-key">WT: <kbd>Ctrl+Shift+D</kbd> / <kbd>E</kbd></span><span class="kv-val">Split right / split down in WT</span></div>
+          <div class="kv-row"><span class="kv-key">Wintty: <kbd>Alt+Shift+=</kbd> / <kbd>-</kbd></span><span class="kv-val">Split right / split down in Wintty</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H/J/K/L</kbd></span><span class="kv-val">Vim pane focus (both terminals)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Arrows</kbd></span><span class="kv-val">Resize active pane (both terminals)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></span><span class="kv-val">Toggle pane zoom (both terminals)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> / <kbd>R</kbd></span><span class="kv-val">Search scrollback / rename active tab</span></div>
+          <div class="kv-row"><span class="kv-key">Wintty: <kbd>Ctrl+Shift+,</kbd> / <kbd>E</kbd></span><span class="kv-val">Vertical tabs / Tab Grid Overview</span></div>
         </div>
       </div>
 
@@ -677,7 +602,7 @@
           <div class="kv-row"><span class="kv-key"><code>bat</code> (<code>cat</code> / <code>man</code>)</span><span class="kv-val">Catppuccin code &amp; colored man pages</span></div>
           <div class="kv-row"><span class="kv-key"><code>fd</code> &amp; <code>rg</code></span><span class="kv-val">Ultra-fast file &amp; text search (powers <code>fzf</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>delta</code> &amp; <code>lg</code></span><span class="kv-val">Side-by-side Git diffs + <code>lazygit</code> TUI</span></div>
-          <div class="kv-row"><span class="kv-key"><code>direnv</code> &amp; <code>tldr</code></span><span class="kv-val">Auto-load <code>.envrc</code> &middot; 7,700 offline examples</span></div>
+          <div class="kv-row"><span class="kv-key"><code>direnv</code> &amp; <code>tldr</code></span><span class="kv-val">Auto-load <code>.envrc</code> &middot; offline man examples</span></div>
           <div class="kv-row"><span class="kv-key"><code>btop</code> (<code>top</code>) &amp; <code>jq</code></span><span class="kv-val">System monitor &amp; JSON processor</span></div>
 
           <div class="subhead">Quick Config &amp; Network Aliases</div>
@@ -694,13 +619,12 @@
           <span class="card-tag">All Tracked &amp; Backed Up</span>
         </div>
         <div class="paths-grid">
-          <div class="path-item span-2"><span class="path-label">Windows Terminal</span><span class="path-val">%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal...\settings.json</span></div>
-          <div class="path-item"><span class="path-label">Zsh Main</span><span class="path-val">~/.zshrc</span></div>
+          <div class="path-item"><span class="path-label">Windows Terminal</span><span class="path-val">%LOCALAPPDATA%\Packages\Microsoft.WindowsTerminal...\settings.json</span></div>
+          <div class="path-item"><span class="path-label">Wintty</span><span class="path-val">%APPDATA%\wintty\config.{wintty,windows,common}</span></div>
+          <div class="path-item"><span class="path-label">Zsh Main &amp; Env</span><span class="path-val">~/.zshrc &middot; ~/.zshenv &middot; ~/.config/dotfiles/os.zsh</span></div>
           <div class="path-item"><span class="path-label">Dev &amp; Agentic Helpers</span><span class="path-val">~/.oh-my-zsh/custom/{dev-poweruser,agentic-dev}.zsh</span></div>
-          <div class="path-item"><span class="path-label">Git + Delta</span><span class="path-val">~/.gitconfig</span></div>
-          <div class="path-item"><span class="path-label">Atuin History</span><span class="path-val">~/.config/atuin/config.toml</span></div>
-          <div class="path-item"><span class="path-label">Lazygit &amp; tmux</span><span class="path-val">~/.config/{lazygit/config.yml,tmux/tmux.conf}</span></div>
-          <div class="path-item"><span class="path-label">Bat &amp; P10k</span><span class="path-val">~/.config/bat/config &middot; ~/.p10k.zsh</span></div>
+          <div class="path-item"><span class="path-label">Git + Delta</span><span class="path-val">~/.gitconfig &middot; ~/.gitconfig.local</span></div>
+          <div class="path-item"><span class="path-label">Atuin, Bat, Lazygit, tmux</span><span class="path-val">~/.config/{atuin,bat,lazygit,tmux}</span></div>
         </div>
       </div>
     </div>
@@ -721,7 +645,7 @@
       <div class="stack-pills">
         <span class="pill mauve">agy &middot; claude &middot; codex</span>
         <span class="pill sky">opencode &middot; gemini &middot; copilot</span>
-        <span class="pill green">gh &middot; tmux 3.8</span>
+        <span class="pill green">gh &middot; tmux</span>
       </div>
     </div>
 
@@ -733,17 +657,17 @@
           <span class="card-tag">OSC 2 Tab Labels</span>
         </div>
         <div class="kv-list">
-          <div class="subhead">Auto-labels Ghostty tab as agent &middot; repo/branch</div>
+          <div class="subhead">Auto-labels WT &amp; Wintty tab as agent &middot; repo/branch</div>
           <div class="kv-row"><span class="kv-key"><code>ag [args]</code></span><span class="kv-val">Launch <strong>Antigravity CLI</strong> (<code>agy</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>cc [args]</code></span><span class="kv-val">Launch <strong>Claude Code</strong> (<code>claude</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>cx [args]</code></span><span class="kv-val">Launch <strong>Codex CLI</strong> (<code>codex</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>oc [args]</code></span><span class="kv-val">Launch <strong>OpenCode</strong> (<code>opencode</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>gmi [args]</code></span><span class="kv-val">Launch <strong>Gemini CLI</strong> (<code>gemini</code>)</span></div>
           <div class="kv-row"><span class="kv-key"><code>cpai [args]</code></span><span class="kv-val">Launch <strong>GitHub Copilot CLI</strong></span></div>
-          <div class="subhead">Windows Terminal Alerts</div>
-          <div class="kv-row"><span class="kv-key"><code>bellStyle</code></span><span class="kv-val">Taskbar flash + window bell alert</span></div>
-          <div class="kv-row"><span class="kv-key"><code>OSC 2 Title</code></span><span class="kv-val">OSC 2 tab title shows agent + branch</span></div>
-          <div class="kv-row"><span class="kv-key"><code>confirmCloseAllTabs</code></span><span class="kv-val">Protects running agents from accidental close</span></div>
+          <div class="subhead">Background Agent Alerts</div>
+          <div class="kv-row"><span class="kv-key">WT <code>bellStyle</code></span><span class="kv-val">Taskbar flash + window bell indicator</span></div>
+          <div class="kv-row"><span class="kv-key">Wintty Alerts</span><span class="kv-val">Windows toast on unfocused finish (&gt;10s) + bell</span></div>
+          <div class="kv-row"><span class="kv-key">Close Guard</span><span class="kv-val">Confirm-before-close protects active agents</span></div>
         </div>
       </div>
 
@@ -761,7 +685,7 @@
           <div class="kv-row"><span class="kv-key"><code>gwd</code></span><span class="kv-val">Fuzzy multi-select &amp; remove finished worktrees</span></div>
           <div class="kv-row"><span class="kv-key"><code>gwl</code></span><span class="kv-val">List all active worktrees &amp; branches</span></div>
           <div class="subhead">Recommended Multi-Agent Flow</div>
-          <div class="kv-row"><span class="kv-key">1. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span><span class="kv-val">Split Ghostty pane side-by-side</span></div>
+          <div class="kv-row"><span class="kv-key">1. Split Pane</span><span class="kv-val"><kbd>Ctrl+Shift+D</kbd> (WT) or <kbd>Ctrl+A</kbd> <kbd>|</kbd> (Wintty)</span></div>
           <div class="kv-row"><span class="kv-key">2. <code>gwa feat/auth cc</code></span><span class="kv-val">Agent 1 works isolated on <code>feat/auth</code></span></div>
           <div class="kv-row"><span class="kv-key">3. <code>gwa fix/api cx</code></span><span class="kv-val">Agent 2 works isolated on <code>fix/api</code></span></div>
           <div class="kv-row"><span class="kv-key">4. <code>adiff</code> &rarr; <code>gwd</code></span><span class="kv-val">Review via <code>delta</code>, merge, then clean up</span></div>
@@ -779,7 +703,7 @@
           <div class="kv-row"><span class="kv-key"><code>snap [msg]</code></span><span class="kv-val">Non-destructive Git checkpoint (keeps tree intact)</span></div>
           <div class="kv-row"><span class="kv-key"><code>adiff</code></span><span class="kv-val">Full diff (tracked + untracked files) in <code>delta</code></span></div>
           <div class="kv-row"><span class="kv-key"><code>astat</code></span><span class="kv-val">Compact summary of staged, edited &amp; new files</span></div>
-          <div class="subhead">Feed Clean Context to Any Agent (clip.exe / GCM)</div>
+          <div class="subhead">Feed Clean Context to Any Agent (clip.exe)</div>
           <div class="kv-row"><span class="kv-key"><code>clip-file &lt;f...&gt;</code></span><span class="kv-val">Copy files in Markdown fences + token estimate</span></div>
           <div class="kv-row"><span class="kv-key"><code>clip-diff [--staged]</code></span><span class="kv-val">Copy clean <code>--no-color</code> diff + token count</span></div>
           <div class="kv-row"><span class="kv-key"><code>clip-tree [depth]</code></span><span class="kv-val">Copy <code>.gitignore</code>-clean tree (default depth 3)</span></div>
@@ -796,7 +720,7 @@
           <div class="subhead">Persistent Overnight / SSH Sessions (No Ctrl+A Clash)</div>
           <div class="kv-row"><span class="kv-key"><code>t [name]</code> / <code>tl</code> / <code>ta</code></span><span class="kv-val">Attach/create session / list / fuzzy-attach</span></div>
           <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>|</kbd> <kbd>-</kbd> <kbd>c</kbd></span><span class="kv-val">Split right / split down / new window</span></div>
-          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>h/j/k/l</kbd></span><span class="kv-val">Vim pane focus (<kbd>H/J/K/L</kbd> to resize)</span></div>
+          <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>h/j/k/l</kbd></span><span class="kv-val">Vim pane focus (<kbd>H/J/K/L</kbd> resize by 5)</span></div>
           <div class="kv-row"><span class="kv-key"><kbd>Ctrl</kbd>+<kbd>B</kbd> then <kbd>d</kbd> / <kbd>r</kbd></span><span class="kv-val">Detach (agents keep running!) / reload config</span></div>
           <div class="subhead">GitHub CLI (<code>gh</code>) Autonomous PR &amp; CI Loop</div>
           <div class="kv-row"><span class="kv-key"><code>gh auth login</code></span><span class="kv-val">One-time auth so agents can inspect PRs/CI</span></div>
@@ -809,16 +733,16 @@
       <div class="card full-width">
         <div class="card-header">
           <div class="card-title"><span class="dot yellow"></span>Agent-Shell Fast Path (&lt;10ms Subshells)</div>
-          <span class="card-tag">Automatic in ~/.zshrc</span>
+          <span class="card-tag">~/.zshenv + ~/.zshrc</span>
         </div>
         <div class="kv-list">
           <div class="kv-row">
             <span class="kv-key"><strong>How it works:</strong></span>
-            <span class="kv-val"><code>~/.zshrc</code> loads all runtimes (Node 24, <code>pyenv</code>, Bun, pnpm, proto, <code>gh</code>, <code>tmux</code>) first, then exits early for <code>TERM=dumb</code> / agent subshells.</span>
+            <span class="kv-val"><code>~/.zshenv</code> skips Ubuntu global <code>compinit</code>; <code>os.zsh</code> uses zero-fork static Linuxbrew paths; <code>~/.zshrc</code> exits early on <code>TERM=dumb</code>.</span>
           </div>
           <div class="kv-row">
             <span class="kv-key"><strong>Result:</strong></span>
-            <span class="kv-val">Agent tool calls start in <strong>&lt;10ms</strong> (13&times; faster) with <code>PAGER=cat GIT_PAGER=cat NO_COLOR=1</code> &mdash; zero ZLE noise, zero pager hangs.</span>
+            <span class="kv-val">Agent tool calls start in <strong>~10ms</strong> with <code>PAGER=cat GIT_PAGER=cat NO_COLOR=1</code> &mdash; zero ZLE noise, zero pager hangs.</span>
           </div>
         </div>
       </div>
