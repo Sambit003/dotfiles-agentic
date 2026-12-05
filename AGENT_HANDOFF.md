@@ -65,7 +65,14 @@ cd ~/dotfiles
    .\os\windows-native\install.ps1 -SkipPackages -Theme tokyo-night -Terminal all
    ```
 2. Set your personal Git identity in `~/.gitconfig.local` and restart Windows Terminal / Wintty (or run `reload`).
-3. **Wintty installation note:** Prebuilt signed installers are available to GitHub Sponsors at [wintty.io/download](https://wintty.io/download/), or Wintty can be built free (MIT) from [deblasis/wintty](https://github.com/deblasis/wintty) using Zig 0.17+, `just`, `.NET 10 SDK`, and `dxc`.
+3. **Wintty installation note:** Prebuilt signed installers are available to GitHub Sponsors at [wintty.io/download](https://wintty.io/download/), or Wintty can be built free (MIT) from [deblasis/wintty](https://github.com/deblasis/wintty) using Zig 0.17+, `just`, `.NET 10 SDK`, and `dxc`. Always build `ghostty.dll` in **`ReleaseFast`** mode — Debug builds enable the D3D12 debug layer and lag heavily in altscreen TUIs (`agy`, `claude`, `codex`):
+   ```powershell
+   # With MSVC/Windows SDK:
+   just build-win-release
+   # Without MSVC (using Zig's bundled mingw libc; -Dstrip=false preserves SEH unwind tables):
+   zig build -Dapp-runtime=none -Doptimize=ReleaseFast -Dstrip=false -Dcpu=baseline -Dtarget=x86_64-windows-gnu
+   dotnet build windows/Ghostty.sln /p:Platform=x64 /p:Configuration=Release /p:RestoreLockedMode=true
+   ```
 
 ---
 
